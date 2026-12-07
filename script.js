@@ -104,3 +104,15 @@ if (form) form.addEventListener("submit", async (event) => {
     formStatus.textContent = "Network problem. Please try again in a moment.";
   }
 });
+
+/* ---------- 4. Pipeline stages ---------- */
+const stages = document.querySelectorAll(".stage");
+const stageInfo = document.getElementById("stageInfo");
+
+stages.forEach((stage) => {
+  stage.addEventListener("click", () => {
+    stages.forEach((s) => s.classList.remove("active"));
+    stage.classList.add("active");
+    stageInfo.textContent = stage.dataset.info;
+  });
+});

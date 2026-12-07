@@ -6,6 +6,15 @@
   <title>Mohammed Zaid Dawood Khan | Principal Data Engineer</title>
   <meta name="description" content="Principal / Lead Data Engineer with close to 10 years of experience building enterprise data platforms in healthcare, pharma, finance and media.">
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0e1116">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mohammed Zaid Dawood Khan | Principal Data Engineer">
+  <meta property="og:description" content="Principal / Lead Data Engineer building enterprise data platforms in healthcare, pharma, finance and media.">
+  <meta property="og:url" content="https://zyedkhan.github.io/">
+  <meta property="og:image" content="https://zyedkhan.github.io/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 
@@ -13,6 +22,7 @@
     <a class="logo" href="#top">MZ</a>
     <nav>
       <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
       <a href="#education">Education</a>
       <a href="#contact">Contact</a>
@@ -23,6 +33,7 @@
 
     <section class="hero">
       <p class="eyebrow">Technical Lead / Principal Data Engineer</p>
+      <p class="where">Pune, India &middot; Healthcare, pharma, finance &amp; media data platforms</p>
       <h1>Mohammed Zaid Dawood Khan</h1>
       <p class="summary">
         Principal / Lead Data Engineer with close to 10 years of experience
@@ -34,6 +45,36 @@
       <div class="actions">
         <a class="btn primary" href="#contact">Get in touch</a>
       </div>
+    </section>
+
+    <section id="pipeline" class="reveal">
+      <h2>Data, end to end</h2>
+      <p class="section-note">The kind of platform I build. Click a stage to see what happens there.</p>
+
+      <div class="flow-line" aria-hidden="true"></div>
+
+      <div class="pipeline" role="group" aria-label="Data pipeline stages">
+        <button class="stage active" type="button" data-info="Data arrives from APIs, databases, files and real-time streams, often from regulated healthcare and finance systems.">
+          <span class="step-no">1</span>Sources
+        </button>
+        <button class="stage" type="button" data-info="Batch and streaming ingestion using Python, PySpark, Airflow and Kafka, with validation, integrity checks and bad-data handling on the way in.">
+          <span class="step-no">2</span>Ingest
+        </button>
+        <button class="stage" type="button" data-info="Raw data lands in a governed data lake or lakehouse (AWS, GCP, Databricks with Unity Catalog), keeping a complete history.">
+          <span class="step-no">3</span>Store
+        </button>
+        <button class="stage" type="button" data-info="Clinical and operational transformations, with SCD Type II models that preserve full data history and trial data integrity.">
+          <span class="step-no">4</span>Transform
+        </button>
+        <button class="stage" type="button" data-info="Data quality checks, metadata management and lineage, so every number can be traced and trusted.">
+          <span class="step-no">5</span>Trust
+        </button>
+        <button class="stage" type="button" data-info="Reporting, ML pipelines and GenAI / agentic AI capabilities built on top of governed, reliable data.">
+          <span class="step-no">6</span>Serve
+        </button>
+      </div>
+
+      <p id="stageInfo" class="stage-info" aria-live="polite">Data arrives from APIs, databases, files and real-time streams, often from regulated healthcare and finance systems.</p>
     </section>
 
     <section id="impact" class="reveal">
@@ -109,6 +150,48 @@
           <li>Built scalable Python / Django backends for a Hospital Management System and a banking automation and chatbot platform, deployed on AWS Elastic Beanstalk.</li>
         </ul>
       </article>
+    </section>
+
+    <section id="projects" class="reveal">
+      <h2>Selected Projects</h2>
+      <p class="section-note">High-level descriptions only. No client, patient or proprietary data is shown.</p>
+
+      <div class="project-grid">
+
+        <article class="project-card">
+          <h3>Clinical Data Platform</h3>
+          <p class="project-focus">Patient and operational data pipelines for clinical data.</p>
+          <ul>
+            <li>Patient and operational data pipelines.</li>
+            <li>SCD Type II history to preserve patient data history and clinical trial data integrity.</li>
+            <li>File-based data lineage and data quality frameworks.</li>
+          </ul>
+          <p class="tags"><span>Python</span><span>PySpark</span><span>SCD Type II</span><span>Data quality</span></p>
+        </article>
+
+        <article class="project-card">
+          <h3>API Ingestion Framework</h3>
+          <p class="project-focus">A reusable way to bring data in from APIs.</p>
+          <ul>
+            <li>API ingestion with dynamically generated Airflow DAGs.</li>
+            <li>Reusable ingestion architecture.</li>
+            <li>Integrated with the database ingestion platform.</li>
+          </ul>
+          <p class="tags"><span>Python</span><span>Airflow</span><span>REST APIs</span></p>
+        </article>
+
+        <article class="project-card">
+          <h3>Database Ingestion Platform</h3>
+          <p class="project-focus">Ingestion and transformation of patient and clinical data.</p>
+          <ul>
+            <li>Database ingestion with metadata extraction, including ML-driven extraction.</li>
+            <li>RAW and history processing, plus clinical and operational transformations.</li>
+            <li>Refactored the data quality framework, with adapter-specific implementations.</li>
+          </ul>
+          <p class="tags"><span>Python</span><span>PySpark</span><span>Airflow</span><span>Metadata</span></p>
+        </article>
+
+      </div>
     </section>
 
     <section id="skills" class="reveal">
