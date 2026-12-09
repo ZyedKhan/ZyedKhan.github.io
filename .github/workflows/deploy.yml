@@ -1,10 +1,8 @@
-
 name: Deploy Astro Portfolio
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -22,12 +20,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-
       - name: Build Astro site
         uses: withastro/action@v6
         with:
           node-version: 24
-
   deploy:
     needs: build
     runs-on: ubuntu-latest

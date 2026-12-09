@@ -1,22 +1,36 @@
+---
+const links = [
+  ["About", "/about/"],
+  ["Career", "/career/"],
+  ["Projects", "/projects/"],
+  ["Architecture", "/architecture-rd/"],
+  ["AI & Agentic", "/ai-agentic/"],
+  ["Technology & Lab", "/technology-lab/"]
+];
+const path = Astro.url.pathname;
+---
 <header class="site-header">
-  <a class="brand" href="/" aria-label="ZK home">ZK</a>
-  <nav aria-label="Main navigation">
-    <a href="/about/">About</a>
-    <a href="/career/">Career</a>
-    <a href="/projects/">Projects</a>
-    <a href="/architecture-rd/">Architecture & R&D</a>
-    <a href="/ai-agentic/">AI</a>
-    <a href="/technology-lab/">Technology & Lab</a>
-    <a href="/contact/">Contact</a>
+  <a class="brand" href="/" aria-label="ZK — home">ZK<span class="brand-period">.</span></a>
+  <nav id="primary-navigation" aria-label="Main navigation">
+    {links.map(([label, href]) => <a href={href} aria-current={path === href || (href !== "/" && path.startsWith(href)) ? "page" : undefined}>{label}</a>)}
   </nav>
-  <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <a class="header-cta" href="/contact/">Let's connect <span aria-hidden="true">↗</span></a>
+  <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="primary-navigation" aria-expanded="false">
+    <span></span><span></span>
+  </button>
 </header>
 <script>
-  const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
-  const nav = document.querySelector<HTMLElement>(".site-header nav");
-  toggle?.addEventListener("click", () => {
-    const expanded = toggle.getAttribute("aria-expanded") === "true";
-    toggle.setAttribute("aria-expanded", String(!expanded));
-    nav?.classList.toggle("is-open", !expanded);
+  const button = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  const nav = document.querySelector<HTMLElement>("#primary-navigation");
+  button?.addEventListener("click", () => {
+    const open = button.getAttribute("aria-expanded") === "true";
+    button.setAttribute("aria-expanded", String(!open));
+    button.setAttribute("aria-label", open ? "Open navigation" : "Close navigation");
+    nav?.classList.toggle("is-open", !open);
   });
+  nav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+    button?.setAttribute("aria-expanded", "false");
+    button?.setAttribute("aria-label", "Open navigation");
+    nav?.classList.remove("is-open");
+  }));
 </script>

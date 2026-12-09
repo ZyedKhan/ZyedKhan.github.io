@@ -1,7 +1,13 @@
 ---
-import SiteLayout from "@layouts/SiteLayout.astro"; import PageIntro from "@components/PageIntro.astro";
+import SiteLayout from "@layouts/SiteLayout.astro";
+import PageIntro from "@components/PageIntro.astro";
 ---
-<SiteLayout title="Professional Connect | ZK">
-  <PageIntro number="08" eyebrow="PROFESSIONAL CONNECT" title="Let's connect around interesting engineering problems." intro="For architecture, data engineering, application development and AI opportunities, use the professional contact channels listed here once configured." />
-  <section class="section-wrap contact-panel"><div><p class="eyebrow">GET IN TOUCH</p><h2>Build something useful.</h2><p class="section-copy">A secure contact form and approved professional profile links will be connected after provider selection and privacy review.</p></div><div class="contact-note"><strong>Contact channel setup pending</strong><p>No personal email address or phone number is embedded in this initial public-facing build.</p><span>Professional links will be added after verification.</span></div></section>
+<SiteLayout title="Professional Connect | ZK" description="Contact ZK about solution architecture, data engineering, application engineering, technical leadership and intelligent systems.">
+  <main id="main-content">
+    <PageIntro number="08" eyebrow="PROFESSIONAL CONNECT" title="Let's connect around interesting engineering problems." intro="Open to thoughtful conversations about solution architecture, data platforms, application engineering, AI-enabled workflows and technical leadership." />
+    <section class="section-wrap contact-panel">
+      <div><p class="eyebrow">START A CONVERSATION</p><h2>Build something useful.</h2><p class="section-copy">The best conversations start with a real problem, a clear outcome and an open discussion about the trade-offs.</p><div class="contact-actions"><a class="button button-primary" href="mailto:zaid.khan2592@gmail.com">Email me <span aria-hidden="true">↗</span></a><a class="button button-quiet" href="https://www.linkedin.com/in/mohammed-zaid-khan-104aa0178/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a class="button button-quiet" href="https://github.com/ZyedKhan" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div></div>
+      <aside class="contact-note"><span class="eyebrow">CURRENT FOCUS</span><h3>Solution Architecture & Engineering</h3><p>Data platforms, distributed systems, full-stack product engineering and practical AI adoption.</p><p class="muted">For professional opportunities, collaboration and technical discussions, email is the most direct channel.</p></aside>
+    </section>
+  </main>
 </SiteLayout>

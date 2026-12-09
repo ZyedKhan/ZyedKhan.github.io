@@ -1,10 +1,39 @@
 ---
-import SiteLayout from "@layouts/SiteLayout.astro"; import PageIntro from "@components/PageIntro.astro";
-const groups = [{name:'Programming & application',items:'Python · SQL · Django · Flask · Starlette · REST · gRPC · Protobuf'},{name:'Data processing',items:'Apache Spark · PySpark · Pandas · NumPy · Dask · Polars · DuckDB'},{name:'Streaming & orchestration',items:'Kafka · Airflow'},{name:'Cloud & infrastructure',items:'AWS · GCP · Azure familiarity · Docker · Kubernetes'},{name:'Databases & platforms',items:'PostgreSQL · Oracle · Redshift · MongoDB · BigQuery · MySQL · DynamoDB'},{name:'AI & intelligent systems',items:'LLM integration · RAG · Agentic AI · ML pipelines · Prompt engineering'},{name:'Engineering ecosystem',items:'Git · Jenkins · Rancher · Observability · OAuth 2.0 · OpenID Connect'}];
-const labs=[['Data Pipeline Studio','Connect ingestion, transformation, validation and storage components.'],['Data Historization Explorer','Explore effective dates, historical versions and current records using synthetic data.'],['Data Quality Challenge','Inspect a synthetic dataset and apply validation rules to find issues.']];
+import SiteLayout from "@layouts/SiteLayout.astro";
+import PageIntro from "@components/PageIntro.astro";
+const groups = [
+  {name:"Architecture & design",items:["Solution architecture","System design","API design","Distributed systems","Technical evaluation"]},
+  {name:"Programming & application",items:["Python","SQL","Django","Flask","Starlette","REST","gRPC","Protobuf","TypeScript","React"]},
+  {name:"Data processing & compute",items:["Apache Spark","PySpark","Pandas","NumPy","Dask","Polars","DuckDB"]},
+  {name:"Streaming & orchestration",items:["Kafka","Apache Airflow","Event-driven systems","Workflow orchestration"]},
+  {name:"Cloud & infrastructure",items:["AWS","GCP","Azure (familiarity)","Docker","Kubernetes","Git","Jenkins","Rancher","CI/CD"]},
+  {name:"Databases & governance",items:["PostgreSQL","Oracle","Redshift","MongoDB","BigQuery","MySQL","DynamoDB","Redis","Data quality","Metadata & lineage"]},
+  {name:"AI & intelligent systems",items:["LLM integration","RAG","Agentic AI","Prompt engineering","ML pipelines","Workflow automation","Amazon Q","Kiro","Genie"]},
+  {name:"Security & observability",items:["OAuth 2.0","OpenID Connect","IAM","OpenTelemetry","Prometheus","CloudWatch"]}
+];
 ---
-<SiteLayout title="Technology Universe & Engineering Lab | ZK">
-  <PageIntro number="07" eyebrow="TECHNOLOGY UNIVERSE & ENGINEERING LAB" title="A connected toolkit. A place to experiment." intro="Explore the technologies used across my career, then try small engineering experiences built around practical concepts." />
-  <section class="section-wrap"><p class="eyebrow">TECHNOLOGY UNIVERSE</p><h2>Technology across the engineering lifecycle.</h2><div class="tech-grid">{groups.map((g,i)=><article class="tech-card"><span>0{i+1}</span><h3>{g.name}</h3><p>{g.items}</p></article>)}</div><p class="muted">This is an initial inventory. Individual experience labels and the complete tool list will be reviewed before final publication. Azure is familiarity, not a claim of equivalent hands-on depth.</p></section>
-  <section class="section-wrap"><p class="eyebrow">ENGINEERING LAB</p><h2>Learn by assembling, inspecting and testing.</h2><div class="lab-grid">{labs.map((lab,i)=><article class="lab-card"><span>LAB 0{i+1}</span><h3>{lab[0]}</h3><p>{lab[1]}</p><small>Interactive experience planned</small></article>)}</div></section>
+<SiteLayout title="Technology Universe & Engineering Lab | ZK" description="A curated view of technologies and practical interactive engineering exercises.">
+  <main id="main-content">
+    <PageIntro number="07" eyebrow="TECHNOLOGY UNIVERSE & ENGINEERING LAB" title="A connected engineering toolkit. A practical place to explore." intro="Technologies are grouped by the work they enable—not ranked by arbitrary skill scores. Interactive exercises use synthetic examples and run locally in your browser." />
+    <section class="section-wrap"><div class="section-heading"><p class="eyebrow">TECHNOLOGY UNIVERSE</p><h2>Tools across the engineering lifecycle.</h2><p class="section-copy">This inventory reflects technologies used across different roles and projects. Hands-on depth varies by tool and context; Azure is familiarity rather than a claim of equivalent depth to AWS.</p></div><div class="tech-grid">{groups.map((group,i)=><article class="tech-card"><span>DOMAIN 0{i+1}</span><h3>{group.name}</h3><div class="tech-tags">{group.items.map((item)=><span>{item}</span>)}</div></article>)}</div></section>
+    <section class="section-wrap section-tint"><div class="section-heading"><p class="eyebrow">ENGINEERING LAB</p><h2>Small experiments. Real engineering concepts.</h2><p class="section-copy">Try these lightweight, browser-based demonstrations with synthetic records. They illustrate core ideas rather than reproduce production systems.</p></div>
+      <div class="lab-grid">
+        <article class="lab-card"><span>LAB 01 · PIPELINE</span><h3>Data Pipeline Studio</h3><p>Run a sample batch through validation, transformation and storage stages.</p><ol class="pipeline-steps"><li>Source: 120 synthetic records</li><li>Validate: inspect required fields</li><li>Transform: standardise values</li><li>Store: publish accepted records</li></ol><button class="button button-primary lab-button" id="run-pipeline" type="button">Run sample pipeline</button><p class="lab-output" id="pipeline-output" aria-live="polite">Ready to process the sample batch.</p></article>
+        <article class="lab-card"><span>LAB 02 · HISTORY</span><h3>Data Historization Explorer</h3><p>Switch between versions of a synthetic customer record and inspect effective dating.</p><label for="history-version">Record version</label><select id="history-version" class="lab-select"><option value="1">Version 1 · Original</option><option value="2">Version 2 · Address updated</option><option value="3">Version 3 · Status changed</option></select><div class="history-record" id="history-record" aria-live="polite"><strong>Version 1 · Current at start</strong><span>Address: Pune</span><span>Status: Active</span><span>Effective: 01 Jan 2025</span></div><p class="lab-output">SCD Type 2 preserves prior versions instead of overwriting history.</p></article>
+        <article class="lab-card"><span>LAB 03 · DATA QUALITY</span><h3>Data Quality Challenge</h3><p>Inspect a deliberately imperfect synthetic dataset for nulls, duplicates and invalid values.</p><div class="dq-sample"><span>Rows: 8</span><span>Required field: customer_id</span><span>Unique key: email</span><span>Rule: age must be 18–100</span></div><button class="button button-primary lab-button" id="run-quality" type="button">Run quality checks</button><ul class="lab-output dq-output" id="quality-output" aria-live="polite"><li>Checks have not run yet.</li></ul></article>
+      </div>
+    </section>
+  </main>
 </SiteLayout>
+<script>
+  const pipelineButton = document.querySelector<HTMLButtonElement>("#run-pipeline");
+  const pipelineOutput = document.querySelector<HTMLElement>("#pipeline-output");
+  pipelineButton?.addEventListener("click", () => { if (pipelineOutput) pipelineOutput.textContent = "Complete: 120 read · 114 accepted · 6 quarantined · 114 transformed and stored."; });
+  const historySelect = document.querySelector<HTMLSelectElement>("#history-version");
+  const historyRecord = document.querySelector<HTMLElement>("#history-record");
+  const versions: Record<string, string[]> = {"1":["Version 1 · Superseded","Address: Pune","Status: Active","Effective: 01 Jan 2025 – 14 Mar 2025"],"2":["Version 2 · Superseded","Address: Mumbai","Status: Active","Effective: 15 Mar 2025 – 30 Sep 2025"],"3":["Version 3 · Current","Address: Mumbai","Status: On hold","Effective: 01 Oct 2025 – Present"]};
+  historySelect?.addEventListener("change", () => { if (historyRecord) historyRecord.innerHTML = versions[historySelect.value].map((line, i) => i === 0 ? `<strong>${line}</strong>` : `<span>${line}</span>`).join(""); });
+  const qualityButton = document.querySelector<HTMLButtonElement>("#run-quality");
+  const qualityOutput = document.querySelector<HTMLElement>("#quality-output");
+  qualityButton?.addEventListener("click", () => { if (qualityOutput) qualityOutput.innerHTML = "<li>Null customer_id: 1 issue</li><li>Duplicate email: 1 issue</li><li>Age outside allowed range: 1 issue</li><li><strong>Result: 3 checks failed; quarantine or remediate before publishing.</strong></li>"; });
+</script>

@@ -1,9 +1,22 @@
 ---
-import SiteLayout from "@layouts/SiteLayout.astro"; import PageIntro from "@components/PageIntro.astro"; import { featuredProjects } from "@content/projects";
-const all = [...featuredProjects,{title:'Real-Time Financial Data Processing',category:'Streaming & Financial Systems',summary:'Kafka-based streaming, Python processing, financial calculations, caching and data validation.'},{title:'Distributed Reporting Platform',category:'Backend & Distributed Processing',summary:'Backend services, distributed data processing, reporting workflows and containerised deployment.'}];
+import SiteLayout from "@layouts/SiteLayout.astro";
+import PageIntro from "@components/PageIntro.astro";
+import { projects } from "@content/projects";
 ---
-<SiteLayout title="Selected Projects | ZK">
-  <PageIntro number="04" eyebrow="SELECTED PROJECTS" title="Engineering work across data, applications and intelligent systems." intro="A selection of systems and engineering challenges. Project and client names are intentionally generalised to protect confidential work." />
-  <section class="section-wrap"><div class="project-grid detailed">{all.map((p,i)=><article class="project-card"><span class="eyebrow">CASE STUDY 0{i+1} · {p.category}</span><h2>{p.title}</h2><p>{p.summary}</p><div class="tag-row"><span>Architecture</span><span>Engineering</span><span>Delivery</span></div><p class="muted">Detailed case study and sanitised architecture view planned for the next project milestone.</p></article>)}</div></section>
-  <section class="section-wrap"><p class="eyebrow">CASE STUDY FORMAT</p><h2>Context first. Technical depth when you want it.</h2><div class="principle-grid"><article><h3>Quick overview</h3><p>Context, role, conceptual architecture, contribution, highlights and reviewed outcomes.</p></article><article><h3>Deep dive</h3><p>Data flow, component responsibilities, decisions, trade-offs, challenges and sanitised examples.</p></article></div></section>
+<SiteLayout title="Selected Projects | Professional Odyssey" description="Sanitised engineering case studies across enterprise data platforms, AI workflow automation, financial processing and reporting systems.">
+  <main id="main-content">
+    <PageIntro number="04" eyebrow="SELECTED WORK" title="Complex systems. Practical engineering. Measurable outcomes." intro="A selection of engineering challenges across data platforms, intelligent workflows, real-time processing and distributed applications. Project and client identities are intentionally generalised." />
+    <section class="section-wrap case-study-list">
+      {projects.map((p) => <article class="case-study">
+        <div class="case-study-heading"><span class="eyebrow">CASE STUDY {p.number} · {p.category}</span><h2>{p.title}</h2><p class="case-summary">{p.summary}</p></div>
+        <div class="case-study-body">
+          <div><h3>Challenge</h3><p>{p.challenge}</p><h3>Role</h3><p>{p.role}</p></div>
+          <div><h3>Engineering approach</h3><ul>{p.approach.map((item) => <li>{item}</li>)}</ul></div>
+          <div><h3>Outcomes & context</h3><ul>{p.impact.map((item) => <li>{item}</li>)}</ul></div>
+        </div>
+        <div class="tag-row">{p.technologies.map((tech) => <span>{tech}</span>)}</div>
+      </article>)}
+    </section>
+    <section class="section-wrap note-panel"><p class="eyebrow">CONFIDENTIALITY & ACCURACY</p><h2>Public-safe by design.</h2><p>These case studies describe engineering patterns and contributions without disclosing client identities, internal product names, proprietary schemas, infrastructure identifiers or sensitive data. Performance figures are presented as reported project outcomes, not independent benchmarks.</p></section>
+  </main>
 </SiteLayout>

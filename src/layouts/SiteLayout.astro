@@ -4,6 +4,7 @@ import { site } from "@content/site";
 import SiteHeader from "@components/SiteHeader.astro";
 interface Props { title?: string; description?: string; }
 const { title = site.title, description = site.description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url);
 ---
 <!doctype html>
 <html lang="en">
@@ -12,11 +13,26 @@ const { title = site.title, description = site.description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#1F2428" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:image" content={new URL("/og-image.png", site.url)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
     <title>{title}</title>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <SiteHeader />
     <slot />
-    <footer class="site-footer"><a href="/" aria-label="ZK home">ZK</a><span>Professional Odyssey</span><a href="/contact/">Professional Connect ↗</a></footer>
+    <footer class="site-footer">
+      <a class="footer-mark" href="/" aria-label="ZK home">ZK</a>
+      <span>Professional Odyssey <span class="footer-year">· {new Date().getFullYear()}</span></span>
+      <a href="/contact/">Professional Connect <span aria-hidden="true">↗</span></a>
+    </footer>
   </body>
 </html>
