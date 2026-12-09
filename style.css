@@ -1,0 +1,342 @@
+/* ---------- Colours and basics ---------- */
+:root {
+  --bg: #0e1116;
+  --surface: #161b22;
+  --border: #262d38;
+  --text: #e6e9ee;
+  --muted: #9aa4b2;
+  --accent: #e0b340;
+  --accent-text: #14161a;
+  --radius: 12px;
+  --max: 920px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f7f8fa;
+    --surface: #ffffff;
+    --border: #dfe3e9;
+    --text: #1b2430;
+    --muted: #5b6676;
+    --accent: #b8860b;
+    --accent-text: #ffffff;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  line-height: 1.6;
+}
+
+a { color: var(--accent); }
+
+h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5rem; }
+h2 { font-size: 1.7rem; margin-bottom: 1.2rem; }
+h3 { font-size: 1.1rem; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 1.5rem;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.site-header nav a {
+  margin-left: 1.2rem;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.site-header nav a:hover { color: var(--text); }
+
+/* ---------- Layout ---------- */
+main section {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem;
+}
+
+/* ---------- Hero ---------- */
+.hero { padding-top: 5rem; padding-bottom: 4rem; }
+
+.eyebrow {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.85rem;
+  margin: 0 0 0.8rem;
+}
+
+.hero h1 { font-size: clamp(2rem, 6vw, 3.4rem); }
+
+.summary {
+  max-width: 680px;
+  color: var(--muted);
+  font-size: 1.1rem;
+  margin: 1rem 0 1.8rem;
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+
+/* ---------- Buttons ---------- */
+.btn, .copy-email {
+  display: inline-block;
+  padding: 0.7rem 1.3rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.btn:hover, .copy-email:hover { transform: translateY(-2px); border-color: var(--accent); }
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+/* ---------- Metrics ---------- */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem;
+}
+
+.metric {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.3rem;
+}
+
+.metric .number {
+  display: block;
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.metric .label { color: var(--muted); font-size: 0.92rem; }
+
+/* ---------- Experience and education ---------- */
+.job {
+  border-left: 3px solid var(--accent);
+  padding: 0.2rem 0 0.2rem 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.meta { color: var(--muted); font-size: 0.92rem; margin: 0 0 0.6rem; }
+
+.job ul { margin: 0; padding-left: 1.1rem; }
+.job li { margin-bottom: 0.35rem; }
+
+/* ---------- Skills ---------- */
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.skill-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.skill-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+.skill-card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+/* ---------- Contact and form ---------- */
+.links { list-style: none; padding: 0; margin: 1rem 0 2rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+
+.copy-status { margin-left: 0.6rem; color: var(--accent); font-size: 0.9rem; }
+
+.resume-request {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  max-width: 560px;
+}
+
+.resume-request label { display: block; margin-bottom: 1rem; font-size: 0.92rem; color: var(--muted); }
+
+.resume-request input,
+.resume-request textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.65rem 0.8rem;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+}
+.resume-request input:focus,
+.resume-request textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.note { font-size: 0.85rem; color: var(--muted); }
+.form-status { margin: 0.8rem 0 0; font-size: 0.95rem; }
+
+/* Hidden spam trap: real visitors never see or fill this */
+.hp { position: absolute; left: -9999px; height: 0; width: 0; opacity: 0; }
+
+/* ---------- Footer ---------- */
+footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- Scroll reveal (turned on by script.js) ---------- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.js .reveal.visible { opacity: 1; transform: none; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 640px) {
+  .site-header nav a { margin-left: 0.8rem; font-size: 0.85rem; }
+  main section { padding: 2.5rem 1.2rem; }
+}
+
+/* ---------- Respect "reduce motion" settings ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}
+
+/* ---------- Projects ---------- */
+.section-note { color: var(--muted); font-size: 0.9rem; margin: -0.6rem 0 1.4rem; }
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1rem;
+}
+
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.3rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.project-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+
+.project-focus { color: var(--muted); margin: 0 0 0.8rem; font-size: 0.95rem; }
+.project-card ul { margin: 0 0 1rem; padding-left: 1.1rem; font-size: 0.95rem; }
+.project-card li { margin-bottom: 0.35rem; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; }
+.tags span {
+  font-size: 0.78rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+}
+
+/* ---------- Pipeline diagram ---------- */
+.flow-line {
+  height: 4px;
+  border-radius: 4px;
+  margin: 0 0 1.2rem;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent) 0 0 / 200% 100%;
+  opacity: 0.8;
+  animation: flow 3.5s linear infinite;
+}
+
+@keyframes flow {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+
+.pipeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.8rem;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  padding: 0.9rem 1rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.stage:hover { transform: translateY(-3px); border-color: var(--accent); }
+.stage:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.stage .step-no {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  width: 1.6rem;
+  height: 1.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stage.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+
+.stage-info {
+  margin: 1.2rem 0 0;
+  padding: 1rem 1.2rem;
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  color: var(--muted);
+  min-height: 3.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-line { animation: none; }
+}
+
+.where { margin: -0.4rem 0 0.8rem; color: var(--muted); font-size: 0.95rem; }

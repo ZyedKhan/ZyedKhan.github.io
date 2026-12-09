@@ -1,4 +1,3 @@
-@'
 # Python virtual environment
 .venv/
 venv/
@@ -30,4 +29,3 @@ npm-debug.log*
 Thumbs.db
 .vscode/
 .idea/
-'@ | Set-Content .gitignore
