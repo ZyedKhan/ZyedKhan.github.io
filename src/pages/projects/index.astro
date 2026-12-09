@@ -1,0 +1,9 @@
+---
+import SiteLayout from "@layouts/SiteLayout.astro"; import PageIntro from "@components/PageIntro.astro"; import { featuredProjects } from "@content/projects";
+const all = [...featuredProjects,{title:'Real-Time Financial Data Processing',category:'Streaming & Financial Systems',summary:'Kafka-based streaming, Python processing, financial calculations, caching and data validation.'},{title:'Distributed Reporting Platform',category:'Backend & Distributed Processing',summary:'Backend services, distributed data processing, reporting workflows and containerised deployment.'}];
+---
+<SiteLayout title="Selected Projects | ZK">
+  <PageIntro number="04" eyebrow="SELECTED PROJECTS" title="Engineering work across data, applications and intelligent systems." intro="A selection of systems and engineering challenges. Project and client names are intentionally generalised to protect confidential work." />
+  <section class="section-wrap"><div class="project-grid detailed">{all.map((p,i)=><article class="project-card"><span class="eyebrow">CASE STUDY 0{i+1} · {p.category}</span><h2>{p.title}</h2><p>{p.summary}</p><div class="tag-row"><span>Architecture</span><span>Engineering</span><span>Delivery</span></div><p class="muted">Detailed case study and sanitised architecture view planned for the next project milestone.</p></article>)}</div></section>
+  <section class="section-wrap"><p class="eyebrow">CASE STUDY FORMAT</p><h2>Context first. Technical depth when you want it.</h2><div class="principle-grid"><article><h3>Quick overview</h3><p>Context, role, conceptual architecture, contribution, highlights and reviewed outcomes.</p></article><article><h3>Deep dive</h3><p>Data flow, component responsibilities, decisions, trade-offs, challenges and sanitised examples.</p></article></div></section>
+</SiteLayout>

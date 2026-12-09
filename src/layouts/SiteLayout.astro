@@ -1,0 +1,22 @@
+---
+import "@styles/global.css";
+import { site } from "@content/site";
+import SiteHeader from "@components/SiteHeader.astro";
+interface Props { title?: string; description?: string; }
+const { title = site.title, description = site.description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#1F2428" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <SiteHeader />
+    <slot />
+    <footer class="site-footer"><a href="/" aria-label="ZK home">ZK</a><span>Professional Odyssey</span><a href="/contact/">Professional Connect ↗</a></footer>
+  </body>
+</html>

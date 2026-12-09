@@ -1,0 +1,9 @@
+---
+import SiteLayout from "@layouts/SiteLayout.astro"; import PageIntro from "@components/PageIntro.astro"; import { career } from "@content/career";
+---
+<SiteLayout title="Career Journey | ZK">
+  <PageIntro number="03" eyebrow="CAREER JOURNEY" title="A decade of evolving engineering responsibility." intro="A progression through application engineering, real-time data systems, clinical data platforms and solution architecture." />
+  <section class="section-wrap"><div class="career-list expanded">{career.map((role,i)=><article class="career-item"><div><span class="eyebrow">0{i+1}</span><h2>{role.company}</h2><p class="muted">{role.period}</p></div><p>{role.summary}</p></article>)}</div></section>
+  <section class="section-wrap"><p class="eyebrow">CAREER PROGRESSION</p><h2>Growing scope, ownership and technical direction.</h2><div class="milestone-grid"><article><span>2020</span><h3>Associate Consultant</h3><p>Saama Technologies</p></article><article><span>2020</span><h3>Associate Software Engineer</h3><p>Saama Technologies</p></article><article><span>2023</span><h3>Software Engineer</h3><p>Saama Technologies</p></article><article><span>2025</span><h3>Principal Software Engineer</h3><p>Saama Technologies</p></article></div></section>
+  <section class="section-wrap"><p class="eyebrow">RECOGNITION</p><h2>Contributions recognised along the way.</h2><div class="recognition-list"><p><strong>Employee of the Month</strong><span>2021 and 2023</span></p><p><strong>CEO Team of the Year</strong><span>2024 · Team award recognising individual contributions</span></p><p><strong>Additional appreciations</strong><span>2024–2026 · Individual details to be verified before publication</span></p></div><p class="muted">Recognition descriptions are provisional public-safe summaries; exact award records and wording should be reviewed before launch.</p></section>
+</SiteLayout>

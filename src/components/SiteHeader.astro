@@ -1,0 +1,22 @@
+<header class="site-header">
+  <a class="brand" href="/" aria-label="ZK home">ZK</a>
+  <nav aria-label="Main navigation">
+    <a href="/about/">About</a>
+    <a href="/career/">Career</a>
+    <a href="/projects/">Projects</a>
+    <a href="/architecture-rd/">Architecture & R&D</a>
+    <a href="/ai-agentic/">AI</a>
+    <a href="/technology-lab/">Technology & Lab</a>
+    <a href="/contact/">Contact</a>
+  </nav>
+  <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+</header>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  const nav = document.querySelector<HTMLElement>(".site-header nav");
+  toggle?.addEventListener("click", () => {
+    const expanded = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!expanded));
+    nav?.classList.toggle("is-open", !expanded);
+  });
+</script>

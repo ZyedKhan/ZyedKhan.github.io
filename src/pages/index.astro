@@ -1,0 +1,76 @@
+---
+import SiteLayout from "@layouts/SiteLayout.astro";
+import { site } from "@content/site";
+import { featuredProjects } from "@content/projects";
+import { career } from "@content/career";
+---
+<SiteLayout>
+  <main>
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">SOLUTION ARCHITECTURE · ENGINEERING</p>
+        <h1>{site.positioning}</h1>
+        <p class="hero-subtitle">{site.disciplines.join(" · ")}</p>
+        <div class="hero-actions">
+          <a class="text-link" href="/projects/">Explore selected work <span>↗</span></a>
+          <a class="text-link secondary-link" href="/career/">Career journey <span>↓</span></a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Conceptual illustration connecting data, platforms, applications and intelligent systems">
+        <div class="visual-topline"><span>01 / SYSTEMS IN MOTION</span><span>CONCEPTUAL VIEW</span></div>
+        <div class="systems-graphic">
+          <svg class="systems-lines" viewBox="0 0 600 430" role="img" aria-label="Connected layers representing a modern engineering ecosystem">
+            <path d="M105 110 C210 110 210 215 300 215 S390 320 495 320" />
+            <path d="M105 320 C210 320 210 215 300 215 S390 110 495 110" />
+            <path d="M105 215 H495" />
+            <circle cx="105" cy="110" r="5"/><circle cx="105" cy="215" r="5"/><circle cx="105" cy="320" r="5"/>
+            <circle cx="300" cy="215" r="7"/><circle cx="495" cy="110" r="5"/><circle cx="495" cy="215" r="5"/><circle cx="495" cy="320" r="5"/>
+          </svg>
+          <div class="system-node node-data"><span>01</span><strong>DATA</strong><small>Sources & signals</small></div>
+          <div class="system-node node-core"><span>02</span><strong>PLATFORMS</strong><small>Process & orchestrate</small></div>
+          <div class="system-node node-apps"><span>03</span><strong>APPLICATIONS</strong><small>Deliver experiences</small></div>
+          <div class="system-node node-ai"><span>04</span><strong>INTELLIGENCE</strong><small>Learn & automate</small></div>
+        </div>
+        <div class="visual-caption"><span>ARCHITECTURE · ENGINEERING · INTELLIGENCE</span><span>↗</span></div>
+      </div>
+    </section>
+
+    <section class="section-wrap" id="capabilities">
+      <div class="section-heading"><p class="eyebrow">CAPABILITIES</p><h2>Engineering across the full solution lifecycle.</h2></div>
+      <div class="capability-grid">
+        {site.disciplines.map((item, index) => <article class="capability"><span>0{index + 1}</span><h3>{item}</h3></article>)}
+      </div>
+    </section>
+
+    <section class="section-wrap" id="projects">
+      <div class="section-heading"><p class="eyebrow">SELECTED WORK</p><h2>Systems built around meaningful problems.</h2></div>
+      <div class="project-grid">
+        {featuredProjects.map((project) => <article class="project-card"><p class="eyebrow">{project.category}</p><h3>{project.title}</h3><p>{project.summary}</p><span class="coming-soon">Case study planned</span></article>)}
+      </div>
+    </section>
+
+    <section class="section-wrap" id="about">
+      <div class="section-heading"><p class="eyebrow">ABOUT</p><h2>From building components to shaping complete solutions.</h2></div>
+      <p class="section-copy">My engineering journey spans application development, data platforms, distributed systems and AI-driven solutions. Today, I work across discovery, technology evaluation, architecture and hands-on implementation.</p>
+    </section>
+
+    <section class="section-wrap" id="career">
+      <div class="section-heading"><p class="eyebrow">CAREER JOURNEY</p><h2>A decade of evolving engineering responsibility.</h2></div>
+      <div class="career-list">
+        {career.map((role) => <article class="career-item"><div><h3>{role.company}</h3><p class="muted">{role.period}</p></div><p>{role.summary}</p></article>)}
+      </div>
+    </section>
+
+    <section class="section-wrap" id="technology">
+      <div class="section-heading"><p class="eyebrow">TECHNOLOGY UNIVERSE</p><h2>A connected engineering toolkit.</h2></div>
+      <p class="section-copy">The curated technology view and complete inventory will be added after the content labels and experience context are reviewed.</p>
+    </section>
+
+    <section class="section-wrap contact-section" id="contact">
+      <p class="eyebrow">PROFESSIONAL CONNECT</p>
+      <h2>Have an interesting problem to solve?</h2>
+      <p class="section-copy">Contact options will be added after the secure form provider and privacy approach are selected.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><span>ZK</span><span>Professional Odyssey</span></footer>
+</SiteLayout>
