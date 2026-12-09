@@ -10,7 +10,7 @@ const links = [
 const path = Astro.url.pathname;
 ---
 <header class="site-header">
-  <a class="brand" href="/" aria-label="ZK — home">ZK<span class="brand-period">.</span></a>
+  <a class="brand" href="/" aria-label="ZK — home"><img src="/zk-logo.png" alt="" width="78" height="44" /></a>
   <nav id="primary-navigation" aria-label="Main navigation">
     {links.map(([label, href]) => <a href={href} aria-current={path === href || (href !== "/" && path.startsWith(href)) ? "page" : undefined}>{label}</a>)}
   </nav>

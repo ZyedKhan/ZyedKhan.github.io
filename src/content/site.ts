@@ -4,7 +4,7 @@ export const site = {
   url: "https://zyedkhan.github.io",
   description: "Technical Lead Data Engineer and Solution Architect & Engineer building data platforms, applications, distributed systems and intelligent workflows.",
   positioning: "I turn complex engineering problems into practical, scalable solutions.",
-  intro: "Technical Lead Data Engineer and Solution Architect & Engineer with 10+ years across data platforms, distributed systems, application engineering, product R&D and AI-enabled workflows.",
+  intro: "Technical Lead Data Engineer and Solution Architect & Engineer with close to 10 years of experience across data platforms, distributed systems, application engineering, product R&D and AI-enabled workflows.",
   disciplines: [
     "Solution Architecture",
     "Data Engineering",

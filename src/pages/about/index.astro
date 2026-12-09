@@ -3,11 +3,20 @@ import SiteLayout from "@layouts/SiteLayout.astro";
 import PageIntro from "@components/PageIntro.astro";
 ---
 <SiteLayout title="About & Engineering Philosophy | ZK">
+  <main id="main-content">
   <PageIntro number="02" eyebrow="ABOUT & PHILOSOPHY" title="An engineer shaped by curiosity, systems thinking and practical delivery." intro="From application development and data engineering to platform design, intelligent systems and solution architecture." />
-  <section class="section-wrap content-grid">
-    <div><p class="eyebrow">THE JOURNEY</p><h2>From building components to shaping complete solutions.</h2></div>
-    <div><p>My work has evolved across application engineering, data engineering, distributed platforms and AI-driven systems. Today, I work across the engineering lifecycle: understanding requirements, researching technologies, designing architectures, building working solutions and enabling teams to take them forward.</p><p>This is an engineering journey that still values implementation. Architecture and hands-on engineering belong together.</p></div>
+  <section class="section-wrap profile-intro">
+    <div class="profile-photo-wrap"><img class="profile-photo" src="/images/zaid-profile.webp" alt="Portrait of Mohammed Zaid Dawood Khan" width="480" height="600" loading="eager" /></div>
+    <div class="profile-copy"><p class="eyebrow">THE JOURNEY</p><h2>From building components to shaping complete solutions.</h2>
+      <p>I'm a Technical Lead Data Engineer working across solution architecture and hands-on engineering, with close to a decade of experience spanning pharmaceutical and healthcare data platforms, financial systems, media workflows and backend applications.</p>
+      <p>My work covers the full engineering lifecycle: understanding requirements, researching technologies, shaping architectures, building working solutions, benchmarking trade-offs and enabling teams to take implementations forward.</p>
+      <p>I value architecture that stays connected to implementation—and engineering decisions that can be explained, tested and operated.</p>
+      <div class="profile-facts"><span>Close to 10 years in technology</span><span>Pune, India</span><span>Data · Applications · AI</span></div>
+    </div>
   </section>
   <section class="section-wrap"><p class="eyebrow">ENGINEERING PRINCIPLES</p><div class="principle-grid"><article><span>01</span><h3>Understand before building</h3><p>Clarify the problem, constraints and people affected before selecting a solution.</p></article><article><span>02</span><h3>Measure before optimising</h3><p>Use evidence and benchmarks to guide engineering decisions.</p></article><article><span>03</span><h3>Design for change</h3><p>Build systems that can evolve as requirements, scale and technology change.</p></article><article><span>04</span><h3>Keep engineering practical</h3><p>Prefer solutions that teams can understand, operate and maintain.</p></article></div></section>
+  <section class="section-wrap"><p class="eyebrow">EDUCATION</p><h2>Formal foundations.</h2><div class="principle-grid"><article><span>2015</span><h3>Master of Computer Applications</h3><p>Allana Institute of Management Sciences, Pune.</p></article><article><span>2013</span><h3>Bachelor of Computer Science</h3><p>Poona College of Arts, Science & Commerce, Pune.</p></article></div></section>
+  <section class="section-wrap"><p class="eyebrow">ENGINEERING RANGE</p><h2>Where I contribute.</h2><div class="principle-grid"><article><span>01</span><h3>Solution architecture</h3><p>Requirements discovery, architecture options, API and data design, technology selection and technical feasibility.</p></article><article><span>02</span><h3>Data platforms</h3><p>Batch and streaming pipelines, Lakehouse patterns, historisation, metadata, lineage and data quality.</p></article><article><span>03</span><h3>Application engineering</h3><p>Python services, backend workflows, API integrations, containerised deployment and production-minded design.</p></article><article><span>04</span><h3>AI-enabled workflows</h3><p>LLM integration, agentic workflow patterns, retrieval, automation and human-reviewed outputs.</p></article></div></section>
   <section class="section-wrap"><p class="eyebrow">HOW I WORK</p><h2>Explore, validate, build, enable.</h2><div class="step-flow">{['Requirement discovery','Research & technology evaluation','Working implementation','Benchmarking & trade-offs','Architecture & design','Documentation & team handover'].map((s,i)=><div class="step"><span>0{i+1}</span>{s}</div>)}</div></section>
+  </main>
 </SiteLayout>

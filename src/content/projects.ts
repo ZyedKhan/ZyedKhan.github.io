@@ -15,7 +15,9 @@ export const projects = [
     ],
     impact: [
       "Reported ingestion-time improvement of up to 30% through pipeline and orchestration optimisation.",
-      "Reported query-performance improvement of approximately 15% in targeted workloads."
+      "Reported query-performance improvement of approximately 15% in targeted workloads.",
+      "Reported reduction of approximately 25% in execution time for critical reporting workloads.",
+      "Reported 40% fewer manual interventions through validation, integrity checks and bad-data handling."
     ],
     technologies: ["Python", "PySpark", "Apache Spark", "AWS", "Airflow", "SQL", "Metadata", "Data Quality"]
   },
@@ -51,8 +53,8 @@ export const projects = [
       "Used caching and database integration where appropriate to support responsive access."
     ],
     impact: [
-      "Contributed to a more responsive and structured processing workflow.",
-      "Specific performance figures are not published because a verified public baseline is unavailable."
+      "Reported 20% reduction in storage costs through data-model and processing optimisation.",
+      "Improved data consistency for real-time position and profitability updates; no latency figure is claimed."
     ],
     technologies: ["Python", "Kafka", "Redis", "SQL", "REST APIs", "Data Validation"]
   },
@@ -69,7 +71,7 @@ export const projects = [
       "Improved reusable processing paths and supported containerised delivery patterns."
     ],
     impact: [
-      "Reported reductions in manual reporting effort in selected workflows; exact figures are not published pending source-level validation."
+      "Reported 60% reduction in manual reporting effort through end-to-end report-generation automation."
     ],
     technologies: ["Python", "SQL", "PostgreSQL", "Docker", "REST APIs", "Distributed Processing"]
   }
