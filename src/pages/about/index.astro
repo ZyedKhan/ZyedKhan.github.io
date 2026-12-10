@@ -1,22 +1,48 @@
 ---
 import SiteLayout from "@layouts/SiteLayout.astro";
-import PageIntro from "@components/PageIntro.astro";
+import { education } from "@content/career";
 ---
-<SiteLayout title="About & Engineering Philosophy | ZK">
-  <main id="main-content">
-  <PageIntro number="02" eyebrow="ABOUT & PHILOSOPHY" title="An engineer shaped by curiosity, systems thinking and practical delivery." intro="From application development and data engineering to platform design, intelligent systems and solution architecture." />
-  <section class="section-wrap profile-intro">
-    <div class="profile-photo-wrap"><img class="profile-photo" src="/images/zaid-profile.webp" alt="Portrait of Mohammed Zaid Dawood Khan" width="480" height="600" loading="eager" /></div>
-    <div class="profile-copy"><p class="eyebrow">THE JOURNEY</p><h2>From building components to shaping complete solutions.</h2>
-      <p>I'm a Technical Lead Data Engineer working across solution architecture and hands-on engineering, with close to a decade of experience spanning pharmaceutical and healthcare data platforms, financial systems, media workflows and backend applications.</p>
-      <p>My work covers the full engineering lifecycle: understanding requirements, researching technologies, shaping architectures, building working solutions, benchmarking trade-offs and enabling teams to take implementations forward.</p>
-      <p>I value architecture that stays connected to implementation—and engineering decisions that can be explained, tested and operated.</p>
-      <div class="profile-facts"><span>Close to 10 years in technology</span><span>Pune, India</span><span>Data · Applications · AI</span></div>
-    </div>
-  </section>
-  <section class="section-wrap"><p class="eyebrow">ENGINEERING PRINCIPLES</p><div class="principle-grid"><article><span>01</span><h3>Understand before building</h3><p>Clarify the problem, constraints and people affected before selecting a solution.</p></article><article><span>02</span><h3>Measure before optimising</h3><p>Use evidence and benchmarks to guide engineering decisions.</p></article><article><span>03</span><h3>Design for change</h3><p>Build systems that can evolve as requirements, scale and technology change.</p></article><article><span>04</span><h3>Keep engineering practical</h3><p>Prefer solutions that teams can understand, operate and maintain.</p></article></div></section>
-  <section class="section-wrap"><p class="eyebrow">EDUCATION</p><h2>Formal foundations.</h2><div class="principle-grid"><article><span>2015</span><h3>Master of Computer Applications</h3><p>Allana Institute of Management Sciences, Pune.</p></article><article><span>2013</span><h3>Bachelor of Computer Science</h3><p>Poona College of Arts, Science & Commerce, Pune.</p></article></div></section>
-  <section class="section-wrap"><p class="eyebrow">ENGINEERING RANGE</p><h2>Where I contribute.</h2><div class="principle-grid"><article><span>01</span><h3>Solution architecture</h3><p>Requirements discovery, architecture options, API and data design, technology selection and technical feasibility.</p></article><article><span>02</span><h3>Data platforms</h3><p>Batch and streaming pipelines, Lakehouse patterns, historisation, metadata, lineage and data quality.</p></article><article><span>03</span><h3>Application engineering</h3><p>Python services, backend workflows, API integrations, containerised deployment and production-minded design.</p></article><article><span>04</span><h3>AI-enabled workflows</h3><p>LLM integration, agentic workflow patterns, retrieval, automation and human-reviewed outputs.</p></article></div></section>
-  <section class="section-wrap"><p class="eyebrow">HOW I WORK</p><h2>Explore, validate, build, enable.</h2><div class="step-flow">{['Requirement discovery','Research & technology evaluation','Working implementation','Benchmarking & trade-offs','Architecture & design','Documentation & team handover'].map((s,i)=><div class="step"><span>0{i+1}</span>{s}</div>)}</div></section>
+<SiteLayout title="About | Mohammed Zaid Khan" description="Professional background, engineering approach and education of Mohammed Zaid Khan.">
+  <main id="main-content" class="about-page">
+    <nav class="about-local-nav" aria-label="About page sections">
+      <a href="#overview">Overview</a><a href="#approach">Approach</a><a href="#education">Education</a>
+    </nav>
+    <section id="overview" class="about-intro section-wrap" aria-labelledby="about-title" data-reveal>
+      <div class="about-intro-copy">
+        <p class="eyebrow">ABOUT</p>
+        <h1 id="about-title">Engineering systems.<br /><span>Shaping solutions.</span></h1>
+        <p class="about-lead">I build and guide data platforms and software systems—from technical discovery and architecture through implementation, performance and engineering direction.</p>
+        <p class="about-supporting">My experience spans pharmaceutical and healthcare data platforms, financial systems, media workflows and backend applications. My foundation is Python and data engineering, with hands-on work across distributed systems, cloud platforms, streaming, APIs and AI-enabled workflows.</p>
+        <div class="about-meta"><span><i aria-hidden="true"></i> Pune, India</span><span><i aria-hidden="true"></i> 10 years in technology</span></div>
+      </div>
+      <div class="about-visual" aria-label="Illustration of connected engineering disciplines" data-reveal>
+        <div class="about-visual-top"><span>ENGINEERING VIEW</span><span>01 / 03</span></div>
+        <svg class="about-system-svg" viewBox="0 0 620 470" role="img" aria-labelledby="about-graphic-title about-graphic-desc">
+          <title id="about-graphic-title">Connected engineering disciplines</title><desc id="about-graphic-desc">A central solution architecture node connects data platforms, distributed systems, cloud and AI workflows.</desc>
+          <defs><linearGradient id="aboutGoldLine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C4A35F" stop-opacity=".9"/><stop offset="1" stop-color="#C4A35F" stop-opacity=".18"/></linearGradient><radialGradient id="aboutCoreGlow"><stop offset="0" stop-color="#C4A35F" stop-opacity=".18"/><stop offset="1" stop-color="#C4A35F" stop-opacity="0"/></radialGradient></defs>
+          <circle cx="310" cy="235" r="178" fill="none" stroke="#747D78" stroke-opacity=".22" stroke-dasharray="2 9"/><circle cx="310" cy="235" r="126" fill="url(#aboutCoreGlow)"/>
+          <g fill="none" stroke="url(#aboutGoldLine)" stroke-width="1.6"><path d="M310 235 L142 112 L480 112 L310 235 L145 355 L480 355 Z"/><path d="M142 112 L145 355 M480 112 L480 355" stroke-opacity=".35"/></g>
+          <g fill="#1F2428" stroke="#C4A35F" stroke-width="1.5"><circle cx="142" cy="112" r="7"/><circle cx="480" cy="112" r="7"/><circle cx="145" cy="355" r="7"/><circle cx="480" cy="355" r="7"/></g>
+          <circle cx="310" cy="235" r="73" fill="#2A3137" stroke="#C4A35F" stroke-opacity=".8"/><circle cx="310" cy="235" r="59" fill="none" stroke="#C4A35F" stroke-opacity=".22"/>
+          <text x="310" y="225" text-anchor="middle" fill="#C4A35F" font-size="12" letter-spacing="2.5">SOLUTION</text><text x="310" y="247" text-anchor="middle" fill="#D7D9D7" font-size="15" font-weight="600">ARCHITECTURE</text>
+          <g fill="#D7D9D7" font-size="13" letter-spacing="1.5"><text x="142" y="83" text-anchor="middle">DATA</text><text x="480" y="83" text-anchor="middle">DISTRIBUTED</text><text x="145" y="389" text-anchor="middle">CLOUD</text><text x="480" y="389" text-anchor="middle">AI WORKFLOWS</text></g>
+          <g fill="#C4A35F"><circle cx="310" cy="57" r="2.5"/><circle cx="310" cy="413" r="2.5"/><circle cx="54" cy="235" r="2.5"/><circle cx="566" cy="235" r="2.5"/></g>
+        </svg>
+        <div class="about-visual-bottom"><span>DISCOVERY</span><b>→</b><span>DESIGN</span><b>→</b><span>DELIVERY</span></div>
+      </div>
+    </section>
+    <section id="approach" class="about-approach section-wrap" data-reveal>
+      <div class="section-heading"><p class="eyebrow">ENGINEERING APPROACH</p><h2>From the problem to a working system.</h2></div>
+      <div class="approach-grid">
+        <article class="approach-step"><span class="approach-number">01</span><div><h3>Understand</h3><p>Clarify the problem, constraints, users and operational needs before choosing a technical direction.</p></div></article>
+        <article class="approach-step"><span class="approach-number">02</span><div><h3>Architect</h3><p>Shape the platform, data flows, integrations, security boundaries and technology choices.</p></div></article>
+        <article class="approach-step"><span class="approach-number">03</span><div><h3>Engineer</h3><p>Build, validate and optimise reliable systems with maintainability and performance in mind.</p></div></article>
+        <article class="approach-step"><span class="approach-number">04</span><div><h3>Enable</h3><p>Share technical context, establish engineering practices and help teams move forward confidently.</p></div></article>
+      </div>
+    </section>
+    <section id="education" class="section-wrap about-education" data-reveal>
+      <div class="section-heading split-heading"><div><p class="eyebrow">EDUCATION</p><h2>Academic foundation</h2></div><p class="section-copy">A computer science foundation built through undergraduate and postgraduate study.</p></div>
+      <div class="education-list">{education.map((item, index) => <article><span class="education-index">0{index + 1}</span><span class="education-year">{item.year}</span><div><h3>{item.qualification}</h3><p>{item.institution}</p></div><strong>{item.score}</strong></article>)}</div>
+    </section>
   </main>
 </SiteLayout>

@@ -1,73 +1,118 @@
 ---
 import SiteLayout from "@layouts/SiteLayout.astro";
-import { site } from "@content/site";
+import { careerTimeline } from "@content/career";
 import { featuredProjects } from "@content/projects";
-import { career } from "@content/career";
 ---
 <SiteLayout>
   <main id="main-content">
-    <section class="hero section-wrap">
-      <div class="hero-copy">
-        <p class="eyebrow">SOLUTION ARCHITECTURE · DATA · APPLICATIONS · AI</p>
-        <p class="hero-kicker">Technical Lead Data Engineer <span>·</span> Solution Architect &amp; Engineer</p>
-        <h1>{site.positioning}</h1>
-        <p class="hero-subtitle">{site.intro}</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="/projects/">Explore selected work <span aria-hidden="true">↗</span></a>
-          <a class="button button-quiet" href="/career/">Explore my journey <span aria-hidden="true">→</span></a>
+    <section class="home-hero" aria-labelledby="home-title">
+      <div class="home-hero-copy">
+        <h1 id="home-title">Mohammed Zaid Khan</h1>
+        <h2>Tech Lead Data Engineer &amp; Data &amp; AI Solution Architect</h2>
+        <p class="home-intro">I design, build and lead enterprise data platforms, distributed systems and cloud solutions across complex, regulated and data-intensive domains.</p>
+        <p class="home-experience-note">10 years in technology <span aria-hidden="true">·</span> Python <span aria-hidden="true">·</span> Data Platforms <span aria-hidden="true">·</span> AI</p>
+      </div>
+    </section>
+
+    <section class="section-wrap home-timeline-section" aria-labelledby="timeline-title" data-reveal>
+      <div class="section-heading split-heading"><div><p class="eyebrow">2008 — PRESENT</p><h2 id="timeline-title">Education &amp; career</h2></div><a class="inline-link" href="/career/">Full experience ↗</a></div>
+      <div class="timeline-stage" data-timeline-stage>
+        <button class="timeline-edge timeline-edge-left" type="button" aria-label="Move timeline left" data-edge="left"><span>‹</span></button>
+        <div class="combined-timeline" tabindex="0" aria-label="Education and career timeline. Hover near either edge to move through milestones.">
+          {careerTimeline.map((item) => <button type="button" class:list={["timeline-point", item.kind]} data-title={item.title} data-detail={item.detail} data-kind={item.kind} data-href={item.kind === "education" ? "/about/" : "/career/"}>
+            <span class="timeline-date">{item.date}</span><span class="timeline-dot" aria-hidden="true"></span>
+            <strong>{item.title}</strong><small>{item.detail}</small>
+          </button>)}
         </div>
-        <div class="hero-meta"><span>ARCHITECTURE</span><i></i><span>ENGINEERING</span><i></i><span>INTELLIGENCE</span></div>
+        <button class="timeline-edge timeline-edge-right" type="button" aria-label="Move timeline right" data-edge="right"><span>›</span></button>
       </div>
-      <div class="hero-visual" aria-label="Conceptual architecture illustration">
-        <div class="visual-topline"><span>ENGINEERING ECOSYSTEM</span><span>01 / 04</span></div>
-        <div class="systems-graphic">
-          <svg class="systems-lines" viewBox="0 0 600 430" aria-hidden="true">
-            <path d="M150 112 C215 112 205 185 268 205" />
-            <path d="M332 205 C395 185 385 112 450 112" />
-            <path d="M332 225 C395 245 385 318 450 318" />
-            <path d="M150 318 C205 318 210 245 268 225" />
-          </svg>
-          <div class="system-node node-data"><span>01 / FOUNDATION</span><strong>DATA</strong><small>Sources · quality · lineage</small></div>
-          <div class="system-node node-core"><span>02 / ORCHESTRATION</span><strong>PLATFORMS</strong><small>Process · govern · scale</small></div>
-          <div class="system-node node-apps"><span>03 / EXPERIENCE</span><strong>APPLICATIONS</strong><small>Services · workflows · APIs</small></div>
-          <div class="system-node node-ai"><span>04 / AUGMENTATION</span><strong>INTELLIGENCE</strong><small>Agents · retrieval · automation</small></div>
-        </div>
-        <div class="visual-caption"><span>FROM PROBLEM FRAMING TO WORKING SYSTEMS</span><span>↗</span></div>
+      <p class="timeline-hint">Hover near either edge to move through the journey <span aria-hidden="true">← →</span></p>
+      <p class="timeline-legend"><span class="education-key"></span> Education <span class="career-key"></span> Employment &amp; promotions</p>
+      <dialog class="timeline-dialog" aria-labelledby="timeline-dialog-title">
+        <button class="timeline-dialog-close" type="button" aria-label="Close">×</button>
+        <p class="eyebrow" id="timeline-dialog-kind"></p><h3 id="timeline-dialog-title"></h3><p id="timeline-dialog-detail"></p><a class="inline-link" id="timeline-dialog-link" href="/career/">View details ↗</a>
+      </dialog>
+    </section>
+    <script>
+      const timelineDialog = document.querySelector<HTMLDialogElement>(".timeline-dialog");
+      const closeTimelineDialog = () => timelineDialog?.close();
+      document.querySelectorAll<HTMLButtonElement>(".timeline-point").forEach((point) => {
+        point.addEventListener("click", () => {
+          const title = point.dataset.title ?? "";
+          const detail = point.dataset.detail ?? "";
+          const kind = point.dataset.kind === "education" ? "EDUCATION" : point.dataset.kind === "promotion" ? "SAAMA PROMOTION" : "EMPLOYMENT";
+          const link = point.dataset.href ?? "/career/";
+          const titleNode = document.querySelector("#timeline-dialog-title");
+          const detailNode = document.querySelector("#timeline-dialog-detail");
+          const kindNode = document.querySelector("#timeline-dialog-kind");
+          const linkNode = document.querySelector<HTMLAnchorElement>("#timeline-dialog-link");
+          if (titleNode) titleNode.textContent = title;
+          if (detailNode) detailNode.textContent = detail;
+          if (kindNode) kindNode.textContent = kind;
+          if (linkNode) linkNode.href = link;
+          timelineDialog?.showModal();
+        });
+      });
+      document.querySelector(".timeline-dialog-close")?.addEventListener("click", closeTimelineDialog);
+      timelineDialog?.addEventListener("click", (event) => { if (event.target === timelineDialog) closeTimelineDialog(); });
+      const timeline = document.querySelector<HTMLElement>(".combined-timeline");
+      const stage = document.querySelector<HTMLElement>("[data-timeline-stage]");
+      let glideFrame = 0;
+      let glideDirection = 0;
+      let lastFrame = 0;
+      const setGlide = (direction: number) => {
+        glideDirection = direction;
+        if (direction && !glideFrame) { lastFrame = 0; glideFrame = requestAnimationFrame(glide); }
+        if (!direction && glideFrame) { cancelAnimationFrame(glideFrame); glideFrame = 0; lastFrame = 0; }
+      };
+      const glide = (time: number) => {
+        if (!timeline || !glideDirection) { glideFrame = 0; return; }
+        const atEdge = glideDirection < 0 ? timeline.scrollLeft <= 0 : timeline.scrollLeft + timeline.clientWidth >= timeline.scrollWidth - 1;
+        if (atEdge) { setGlide(0); return; }
+        if (lastFrame) timeline.scrollLeft += glideDirection * Math.min(32, time - lastFrame) * 0.42;
+        lastFrame = time;
+        glideFrame = requestAnimationFrame(glide);
+      };
+      // Track the pointer over the whole timeline stage, not only over the arrow buttons.
+      stage?.addEventListener("pointermove", (event) => {
+        if (event.pointerType === "touch" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const bounds = stage.getBoundingClientRect();
+        const x = event.clientX - bounds.left;
+        const edgeZone = Math.min(88, bounds.width * 0.12);
+        setGlide(x < edgeZone ? -1 : x > bounds.width - edgeZone ? 1 : 0);
+      });
+      stage?.addEventListener("pointerleave", () => setGlide(0));
+      stage?.querySelectorAll<HTMLButtonElement>(".timeline-edge").forEach((edge) => {
+        const direction = edge.dataset.edge === "left" ? -1 : 1;
+        edge.addEventListener("focus", () => setGlide(direction));
+        edge.addEventListener("blur", () => setGlide(0));
+        edge.addEventListener("click", (event) => {
+          event.preventDefault();
+          setGlide(0);
+          timeline?.scrollBy({ left: direction * Math.max(240, timeline.clientWidth * .72), behavior: "smooth" });
+        });
+      });
+      timeline?.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight") timeline.scrollBy({ left: 220, behavior: "smooth" });
+        if (event.key === "ArrowLeft") timeline.scrollBy({ left: -220, behavior: "smooth" });
+      });
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reducedMotion) stage?.querySelectorAll(".timeline-edge").forEach((edge) => edge.addEventListener("pointerenter", () => setGlide(0)));
+    </script>
+
+    <section class="section-wrap home-strengths-section" data-reveal>
+      <div class="strengths-heading"><p class="eyebrow">CORE STRENGTHS</p><h2>Engineering data solutions end-to-end.</h2><a class="inline-link" href="/technology-lab/">Explore skills ↗</a></div>
+      <div class="strengths-grid">
+        <article class="strength-item"><span class="strength-index">01</span><h3>Data Platforms</h3><p>Ingestion, transformation, historisation, metadata and lineage.</p></article>
+        <article class="strength-item"><span class="strength-index">02</span><h3>Distributed Engineering</h3><p>Python, PySpark, Spark, Kafka and workflow orchestration.</p></article>
+        <article class="strength-item"><span class="strength-index">03</span><h3>Solution Architecture</h3><p>Cloud platforms, APIs, security and scalable system design.</p></article>
+        <article class="strength-item"><span class="strength-index">04</span><h3>AI Engineering</h3><p>GenAI, agentic workflows and ML-assisted automation.</p></article>
       </div>
     </section>
 
-    <section class="proof-strip" aria-label="Professional focus">
-      <div><strong>~10</strong><span>years in technology</span></div>
-      <div><strong>30%</strong><span>reported ingestion-time improvement</span></div>
-      <div><strong>25%</strong><span>reported faster reporting execution</span></div>
-      <div><strong>40%</strong><span>reported fewer manual interventions</span></div>
-    </section>
-
-    <section class="section-wrap">
-      <div class="section-heading split-heading"><div><p class="eyebrow">WHAT I BRING</p><h2>Technical depth across the solution lifecycle.</h2></div><p class="section-copy">I work across the boundaries between data, applications and intelligent systems—connecting the architecture to the details that make a solution usable and operable.</p></div>
-      <div class="capability-grid">
-        {site.focus.map((item) => <article class="capability"><span>{item.number}</span><h3>{item.title}</h3><p>{item.detail}</p></article>)}
-      </div>
-      <div class="discipline-row">{site.disciplines.map((item) => <span>{item}</span>)}</div>
-    </section>
-
-    <section class="section-wrap section-tint">
-      <div class="section-heading split-heading"><div><p class="eyebrow">SELECTED WORK</p><h2>Engineering shaped around meaningful problems.</h2></div><a class="inline-link" href="/projects/">All case studies ↗</a></div>
-      <div class="project-grid">
-        {featuredProjects.map((project) => <article class="project-card"><p class="eyebrow">{project.category}</p><h3>{project.title}</h3><p>{project.summary}</p><a class="card-link" href="/projects/">Explore case study <span aria-hidden="true">↗</span></a></article>)}
-      </div>
-    </section>
-
-    <section class="section-wrap">
-      <div class="section-heading split-heading"><div><p class="eyebrow">CAREER JOURNEY</p><h2>From software development to data platforms, architecture and engineering leadership.</h2></div><a class="inline-link" href="/career/">Full career journey ↗</a></div>
-      <div class="timeline-preview">{career.map((role) => <article><div><h3>{role.company}</h3><span>{role.period}</span><strong class="timeline-title">{role.designation}</strong></div><p>{role.role}</p></article>)}</div>
-    </section>
-
-    <section class="section-wrap closing-panel">
-      <p class="eyebrow">PROFESSIONAL CONNECT</p>
-      <h2>Have a complex problem that needs thoughtful engineering?</h2>
-      <p class="section-copy">I'm interested in conversations around solution architecture, data platforms, application engineering and practical AI adoption.</p>
-      <a class="button button-primary" href="/contact/">Let's connect <span aria-hidden="true">↗</span></a>
+    <section class="section-wrap home-projects-section" data-reveal>
+      <div class="section-heading split-heading"><div><p class="eyebrow">SELECTED WORK</p><h2>Selected engineering projects</h2></div><a class="inline-link" href="/projects/">All seven projects ↗</a></div>
+      <div class="project-grid">{featuredProjects.slice(0,2).map((project) => <article class="project-card home-project-card"><p class="eyebrow">{project.category}</p><h3>{project.title}</h3><p class="home-project-summary">{project.summary}</p><a class="card-link" href="/projects/">Project details ↗</a></article>)}</div>
     </section>
   </main>
 </SiteLayout>

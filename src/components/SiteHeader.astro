@@ -1,23 +1,20 @@
 ---
 const links = [
+  ["Home", "/"],
   ["About", "/about/"],
-  ["Career", "/career/"],
+  ["Experience", "/career/"],
   ["Projects", "/projects/"],
-  ["Architecture", "/architecture-rd/"],
-  ["AI & Agentic", "/ai-agentic/"],
-  ["Technology & Lab", "/technology-lab/"]
+  ["Skills", "/technology-lab/"]
 ];
 const path = Astro.url.pathname;
 ---
 <header class="site-header">
-  <a class="brand" href="/" aria-label="ZK — home"><img src="/zk-logo.png" alt="" width="78" height="44" /></a>
+  <a class="brand" href="/" aria-label="ZK — home"><img src="/zk-logo.png" alt="ZK" width="60" height="60" /></a>
   <nav id="primary-navigation" aria-label="Main navigation">
     {links.map(([label, href]) => <a href={href} aria-current={path === href || (href !== "/" && path.startsWith(href)) ? "page" : undefined}>{label}</a>)}
   </nav>
-  <a class="header-cta" href="/contact/">Let's connect <span aria-hidden="true">↗</span></a>
-  <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="primary-navigation" aria-expanded="false">
-    <span></span><span></span>
-  </button>
+  <a class="header-cta" href="mailto:zaid.khan2592@gmail.com">Let's connect <span aria-hidden="true">↗</span></a>
+  <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="primary-navigation" aria-expanded="false"><span></span><span></span></button>
 </header>
 <script>
   const button = document.querySelector<HTMLButtonElement>(".menu-toggle");

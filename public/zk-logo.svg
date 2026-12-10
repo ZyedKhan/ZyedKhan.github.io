@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="46 46 420 420" role="img" aria-label="ZK monogram">
+<g fill="none" stroke="#F1EEE7" stroke-width="9" stroke-linecap="round">
+ <path d="M154 66 A188 188 0 0 1 350 66"/>
+ <path d="M78 172 A190 190 0 0 0 78 340"/>
+ <path d="M154 446 A188 188 0 0 0 350 446"/>
+ <path d="M434 172 A190 190 0 0 1 434 340"/>
+</g>
+<path fill="#C4A35F" d="M112 154 H326 V202 L207 300 H326 V350 H112 V302 L231 204 H112 Z"/>
+<path fill="#F1EEE7" d="M286 154 H333 V218 L397 154 H451 L365 247 L451 350 H394 L333 278 V350 H286 V154 Z"/>
+</svg>

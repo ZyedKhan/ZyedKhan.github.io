@@ -3,9 +3,9 @@ import SiteLayout from "@layouts/SiteLayout.astro";
 import PageIntro from "@components/PageIntro.astro";
 import { projects } from "@content/projects";
 ---
-<SiteLayout title="Selected Projects | Professional Odyssey" description="Sanitised engineering case studies across enterprise data platforms, AI workflow automation, financial processing and reporting systems.">
+<SiteLayout title="Selected Projects | Professional Odyssey" description="Engineering case studies across enterprise data platforms, AI workflows, financial processing and reporting systems.">
   <main id="main-content">
-    <PageIntro number="04" eyebrow="SELECTED WORK" title="Complex systems. Practical engineering. Measurable outcomes." intro="A selection of engineering challenges across data platforms, intelligent workflows, real-time processing and distributed applications. Project and client identities are intentionally generalised." />
+    <PageIntro eyebrow="SELECTED PROJECTS" title="Selected engineering work" intro="Seven projects across data platforms, AI workflows, finance, media and application engineering." />
     <section class="section-wrap case-study-list">
       {projects.map((p) => <article class="case-study">
         <div class="case-study-heading"><span class="eyebrow">CASE STUDY {p.number} · {p.category}</span><h2>{p.title}</h2><p class="case-summary">{p.summary}</p></div>
@@ -17,6 +17,5 @@ import { projects } from "@content/projects";
         <div class="tag-row">{p.technologies.map((tech) => <span>{tech}</span>)}</div>
       </article>)}
     </section>
-    <section class="section-wrap note-panel"><p class="eyebrow">CONFIDENTIALITY & ACCURACY</p><h2>Public-safe by design.</h2><p>These case studies describe engineering patterns and contributions without disclosing client identities, internal product names, proprietary schemas, infrastructure identifiers or sensitive data. Performance figures are presented as reported project outcomes, not independent benchmarks.</p></section>
   </main>
 </SiteLayout>

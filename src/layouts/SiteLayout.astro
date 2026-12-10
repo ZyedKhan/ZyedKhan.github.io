@@ -30,9 +30,25 @@ const canonical = new URL(Astro.url.pathname, site.url);
     <SiteHeader />
     <slot />
     <footer class="site-footer">
-      <a class="footer-mark" href="/" aria-label="ZK home"><img src="/zk-logo.png" alt="" width="66" height="37" /></a>
-      <span>Professional Odyssey <span class="footer-year">· {new Date().getFullYear()}</span></span>
-      <a href="/contact/">Professional Connect <span aria-hidden="true">↗</span></a>
+      <span>© {new Date().getFullYear()}</span>
     </footer>
+    <script is:inline>
+      document.documentElement.classList.add("motion-ready");
+      document.querySelectorAll("main > section").forEach((section) => section.setAttribute("data-reveal", ""));
+      const revealItems = document.querySelectorAll("[data-reveal]");
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+        revealItems.forEach((item) => revealObserver.observe(item));
+      } else {
+        revealItems.forEach((item) => item.classList.add("is-visible"));
+      }
+    </script>
   </body>
 </html>

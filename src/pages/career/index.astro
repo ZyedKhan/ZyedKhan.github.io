@@ -3,11 +3,9 @@ import SiteLayout from "@layouts/SiteLayout.astro";
 import PageIntro from "@components/PageIntro.astro";
 import { career, promotions } from "@content/career";
 ---
-<SiteLayout title="Career Journey | Professional Odyssey">
+<SiteLayout title="Experience | Mohammed Zaid Khan" description="Professional experience and career progression of Mohammed Zaid Khan.">
   <main id="main-content">
-    <PageIntro number="03" eyebrow="CAREER JOURNEY" title="A decade of evolving engineering responsibility." intro="From application development and backend systems to enterprise data platforms, technical leadership and solution architecture. The designations below reflect the last-held title at each employer." />
-    <section class="section-wrap"><div class="section-heading"><p class="eyebrow">PROFESSIONAL EXPERIENCE</p><h2>Experience across products, platforms and domains.</h2></div><div class="career-list expanded">{career.map((role,i)=><article class="career-item"><div><span class="eyebrow">0{i+1}</span><h2>{role.company}</h2><p class="muted">{role.period}</p><p class="role-designation">{role.designation}</p><p class="muted role-focus">{role.role}</p></div><p>{role.summary}</p></article>)}</div></section>
-    <section class="section-wrap section-tint"><div class="section-heading"><p class="eyebrow">PROGRESSION AT SAAMA</p><h2>Growth in scope and engineering ownership.</h2></div><div class="milestone-grid">{promotions.map((item,i)=><article><span>0{i+1} · {item.date}</span><h3>{item.role}</h3><p>Saama Technologies</p></article>)}</div></section>
-    <section class="section-wrap"><p class="eyebrow">RECOGNITION</p><h2>Contributions recognised along the way.</h2><div class="recognition-list"><p><strong>Employee of the Month</strong><span>2021 and 2023</span></p><p><strong>CEO Team of the Year</strong><span>2024 · Team award recognising individual contributions</span></p><p><strong>Additional appreciations</strong><span>Further details available on request</span></p></div></section>
+    <PageIntro eyebrow="EXPERIENCE" title="Professional experience" intro="Roles and responsibilities across five organisations." />
+    <section class="section-wrap"><div class="career-list expanded">{career.map((role,i)=><article class="career-item"><div><span class="eyebrow">0{i+1}</span><h2>{role.company}</h2><p class="muted">{role.period}</p><p class="role-designation">{role.designation}</p><p class="muted role-focus">{role.role}</p></div><div class="career-description"><p>{role.summary}</p>{role.company === "Saama Technologies" && <div class="saama-promotions"><p class="eyebrow">ROLE PROGRESSION</p><ol>{promotions.map((item)=><li><time>{item.date}</time><strong>{item.role}</strong></li>)}</ol></div>}</div></article>)}</div></section>
   </main>
 </SiteLayout>
