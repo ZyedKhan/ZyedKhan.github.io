@@ -1,14 +1,71 @@
 ---
 import SiteLayout from "@layouts/SiteLayout.astro";
 import PageIntro from "@components/PageIntro.astro";
+import { contact, openTo } from "@content/site";
 ---
-<SiteLayout title="Let's Connect | Mohammed Zaid Khan" description="Professional contact links for Mohammed Zaid Khan.">
+<SiteLayout title="Contact | Mohammed Zaid Khan" description="Get in touch with Mohammed Zaid Khan about data engineering roles, freelance work and opportunities abroad.">
   <main id="main-content">
-    <PageIntro eyebrow="LET'S CONNECT" title="Start a conversation." intro="For professional opportunities and engineering discussions, reach me through the links below." />
-    <section class="section-wrap contact-simple">
-      <a href="mailto:zaid.khan2592@gmail.com">zaid.khan2592@gmail.com ↗</a>
-      <a href="https://www.linkedin.com/in/mohammed-zaid-khan-104aa0178/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-      <a href="https://github.com/ZyedKhan" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <PageIntro eyebrow="CONTACT" title="Let's talk." intro="If you're hiring, or have a data platform or engineering problem to solve, I'd be glad to hear from you." />
+
+    <section class="section-wrap contact-section">
+      <div class="contact-grid">
+        <article class="contact-card">
+          <h2>Email</h2>
+          <p>Copy my address, or open your email app with a message ready to send.</p>
+          <div class="contact-actions">
+            <button class="button button-primary" type="button" id="copy-email">Copy email address</button>
+            <button class="button button-quiet" type="button" id="send-email">Send an email</button>
+          </div>
+          <p class="contact-status" id="contact-status" role="status" aria-live="polite"></p>
+        </article>
+
+        <article class="contact-card">
+          <h2>LinkedIn</h2>
+          <p>My professional profile, with my background and recent work.</p>
+          <a class="card-link" href={contact.linkedin} target="_blank" rel="noopener noreferrer">Open LinkedIn ↗</a>
+        </article>
+
+        <article class="contact-card">
+          <h2>GitHub</h2>
+          <p>My personal GitHub profile.</p>
+          <a class="card-link" href={contact.github} target="_blank" rel="noopener noreferrer">Open GitHub ↗</a>
+        </article>
+      </div>
+
+      <div class="open-to">
+        <p class="eyebrow">WHAT I'M LOOKING FOR</p>
+        <h2>Open to the right opportunity.</h2>
+        <ul class="open-to-roles">
+          {openTo.roles.map((role) => <li>{role}</li>)}
+        </ul>
+        <p>{openTo.arrangements}.</p>
+      </div>
     </section>
   </main>
+
+  <script>
+    // The address is put together here, when someone clicks, so it is not written out in the page itself.
+    const user = "zaid.khan2592";
+    const host = "gmail.com";
+    const address = () => `${user}@${host}`;
+
+    const status = document.querySelector<HTMLElement>("#contact-status");
+    const say = (text: string) => { if (status) status.textContent = text; };
+
+    document.querySelector("#copy-email")?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(address());
+        say("Email address copied.");
+      } catch {
+        // Some browsers block clipboard access. Show the address so it can be copied by hand.
+        window.prompt("Copy this email address:", address());
+        say("");
+      }
+    });
+
+    document.querySelector("#send-email")?.addEventListener("click", () => {
+      say("Opening your email app…");
+      window.location.href = `mailto:${address()}?subject=${encodeURIComponent("Hello from your portfolio")}`;
+    });
+  </script>
 </SiteLayout>

@@ -6,6 +6,30 @@ import { career, promotions } from "@content/career";
 <SiteLayout title="Experience | Mohammed Zaid Khan" description="Professional experience and career progression of Mohammed Zaid Khan.">
   <main id="main-content">
     <PageIntro eyebrow="EXPERIENCE" title="Professional experience" intro="Roles and responsibilities across five organisations." />
-    <section class="section-wrap"><div class="career-list expanded">{career.map((role,i)=><article class="career-item"><div><span class="eyebrow">0{i+1}</span><h2>{role.company}</h2><p class="muted">{role.period}</p><p class="role-designation">{role.designation}</p><p class="muted role-focus">{role.role}</p></div><div class="career-description"><p>{role.summary}</p>{role.company === "Saama Technologies" && <div class="saama-promotions"><p class="eyebrow">ROLE PROGRESSION</p><ol>{promotions.map((item)=><li><time>{item.date}</time><strong>{item.role}</strong></li>)}</ol></div>}</div></article>)}</div></section>
+    <section class="section-wrap">
+      <div class="career-list expanded">
+        {career.map((role, i) => (
+          <article class="career-item">
+            <div>
+              <span class="eyebrow">0{i + 1}</span>
+              <h2>{role.company}</h2>
+              {role.payroll && <p class="muted">{role.payroll}</p>}
+              <p class="muted">{role.period}</p>
+              <p class="role-designation">{role.designation}</p>
+              <p class="muted role-focus">{role.role}</p>
+            </div>
+            <div class="career-description">
+              <p>{role.summary}</p>
+              {role.company === "Saama Technologies" && (
+                <div class="saama-promotions">
+                  <p class="eyebrow">ROLE PROGRESSION</p>
+                  <ol>{promotions.map((item) => <li><time>{item.date}</time><strong>{item.role}</strong></li>)}</ol>
+                </div>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
   </main>
 </SiteLayout>

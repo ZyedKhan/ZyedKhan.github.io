@@ -9,11 +9,11 @@ const links = [
 const path = Astro.url.pathname;
 ---
 <header class="site-header">
-  <a class="brand" href="/" aria-label="ZK — home"><img src="/zk-logo.png" alt="ZK" width="60" height="60" /></a>
+  <a class="brand" href="/" aria-label="ZK — home"><img src="/zk-logo.svg" alt="ZK" width="56" height="56" /></a>
   <nav id="primary-navigation" aria-label="Main navigation">
     {links.map(([label, href]) => <a href={href} aria-current={path === href || (href !== "/" && path.startsWith(href)) ? "page" : undefined}>{label}</a>)}
   </nav>
-  <a class="header-cta" href="mailto:zaid.khan2592@gmail.com">Let's connect <span aria-hidden="true">↗</span></a>
+  <a class="header-cta" href="/contact/" aria-current={path.startsWith("/contact") ? "page" : undefined}>Let's connect <span aria-hidden="true">↗</span></a>
   <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="primary-navigation" aria-expanded="false"><span></span><span></span></button>
 </header>
 <script>

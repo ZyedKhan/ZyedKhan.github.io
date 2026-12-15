@@ -3,7 +3,7 @@ import SiteLayout from "@layouts/SiteLayout.astro";
 import PageIntro from "@components/PageIntro.astro";
 import { projects } from "@content/projects";
 ---
-<SiteLayout title="Selected Projects | Professional Odyssey" description="Engineering case studies across enterprise data platforms, AI workflows, financial processing and reporting systems.">
+<SiteLayout title="Selected Projects | Mohammed Zaid Khan" description="Engineering case studies across enterprise data platforms, AI workflows, financial processing and reporting systems.">
   <main id="main-content">
     <PageIntro eyebrow="SELECTED PROJECTS" title="Selected engineering work" intro="Seven projects across data platforms, AI workflows, finance, media and application engineering." />
     <section class="section-wrap case-study-list">
@@ -12,7 +12,7 @@ import { projects } from "@content/projects";
         <div class="case-study-body">
           <div><h3>Challenge</h3><p>{p.challenge}</p><h3>Role</h3><p>{p.role}</p></div>
           <div><h3>Engineering approach</h3><ul>{p.approach.map((item) => <li>{item}</li>)}</ul></div>
-          <div><h3>Outcomes & context</h3><ul>{p.impact.map((item) => <li>{item}</li>)}</ul></div>
+          <div><h3>Outcomes &amp; context</h3><ul>{p.impact.map((item) => <li>{item}</li>)}</ul></div>
         </div>
         <div class="tag-row">{p.technologies.map((tech) => <span>{tech}</span>)}</div>
       </article>)}

@@ -15,6 +15,6 @@ const groups = [
 <SiteLayout title="Skills & Technologies | Mohammed Zaid Khan" description="Technical skills and platforms from Mohammed Zaid Khan's professional experience.">
   <main id="main-content">
     <PageIntro eyebrow="SKILLS & TECHNOLOGIES" title="A practical engineering toolkit." intro="Technologies used across data engineering, application development, cloud platforms and AI-enabled workflows." />
-    <section class="section-wrap"><div class="tech-grid">{groups.map((group,i)=><article class="tech-card"><h3>{group.name}</h3><div class="tech-tags">{group.items.map((item)=><span>{item}</span>)}</div></article>)}</div></section>
+    <section class="section-wrap"><div class="tech-grid">{groups.map((group)=><article class="tech-card"><h3>{group.name}</h3><div class="tech-tags">{group.items.map((item)=><span>{item}</span>)}</div></article>)}</div></section>
   </main>
 </SiteLayout>

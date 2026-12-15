@@ -1,0 +1,82 @@
+---
+// The graphic on the right of the Home hero: how data moves through the platforms I have built.
+// Hover or focus a part to read what it is. Everything here comes from my résumé and project document.
+const defaultCaption = "How data moves through the platforms I've built. Hover over any part.";
+---
+<div class="flow-graphic">
+  <p class="flow-top"><span>PLATFORM VIEW</span><span>SOURCE → INSIGHT</span></p>
+
+  <svg class="flow-svg" viewBox="0 0 540 340" role="group" aria-label="Diagram of data moving from source systems through ingestion and a lakehouse to reporting, ML and AI">
+    <!-- lines first, so the boxes sit on top of them -->
+    <g class="flow-lines" aria-hidden="true">
+      <path id="flow-a" class="flow-line" d="M120 62 C150 62 146 150 176 150" />
+      <path id="flow-b" class="flow-line" d="M120 110 C150 110 146 150 176 150" />
+      <path id="flow-c" class="flow-line" d="M120 158 C150 158 146 150 176 150" />
+      <path id="flow-d" class="flow-line" d="M120 206 C150 206 146 150 176 150" />
+      <path id="flow-e" class="flow-line" d="M272 150 H318" />
+      <path id="flow-f" class="flow-line" d="M422 150 C437 150 437 110 452 110" />
+      <path id="flow-g" class="flow-line" d="M422 150 H452" />
+      <path id="flow-h" class="flow-line" d="M422 150 C437 150 437 190 452 190" />
+      <path class="flow-line flow-line-soft" d="M224 194 V262" />
+      <path class="flow-line flow-line-soft" d="M370 212 V262" />
+    </g>
+
+    <g class="flow-pulses" aria-hidden="true">
+      <circle class="flow-pulse" r="3.2" opacity="0"><set attributeName="opacity" to="1" begin="0s" /><animateMotion dur="2.6s" repeatCount="indefinite" begin="0s"><mpath href="#flow-a" /></animateMotion></circle>
+      <circle class="flow-pulse" r="3.2" opacity="0"><set attributeName="opacity" to="1" begin="0.65s" /><animateMotion dur="2.6s" repeatCount="indefinite" begin="0.65s"><mpath href="#flow-b" /></animateMotion></circle>
+      <circle class="flow-pulse" r="3.2" opacity="0"><set attributeName="opacity" to="1" begin="1.3s" /><animateMotion dur="2.6s" repeatCount="indefinite" begin="1.3s"><mpath href="#flow-c" /></animateMotion></circle>
+      <circle class="flow-pulse" r="3.2" opacity="0"><set attributeName="opacity" to="1" begin="1.95s" /><animateMotion dur="2.6s" repeatCount="indefinite" begin="1.95s"><mpath href="#flow-d" /></animateMotion></circle>
+      <circle class="flow-pulse" r="3.2" opacity="0"><set attributeName="opacity" to="1" begin="0.4s" /><animateMotion dur="1.3s" repeatCount="indefinite" begin="0.4s"><mpath href="#flow-e" /></animateMotion></circle>
+      <circle class="flow-pulse" r="3.2" opacity="0"><set attributeName="opacity" to="1" begin="0s" /><animateMotion dur="1.6s" repeatCount="indefinite" begin="0s"><mpath href="#flow-f" /></animateMotion></circle>
+      <circle class="flow-pulse" r="3.2" opacity="0"><set attributeName="opacity" to="1" begin="0.5s" /><animateMotion dur="1.6s" repeatCount="indefinite" begin="0.5s"><mpath href="#flow-g" /></animateMotion></circle>
+      <circle class="flow-pulse" r="3.2" opacity="0"><set attributeName="opacity" to="1" begin="1s" /><animateMotion dur="1.6s" repeatCount="indefinite" begin="1s"><mpath href="#flow-h" /></animateMotion></circle>
+    </g>
+
+    <g class="flow-node" tabindex="0" aria-label="Sources: files from S3 and SFTP, databases such as Oracle, Redshift and PostgreSQL, APIs and Kafka streams" data-info="Sources: files from S3 and SFTP, databases such as Oracle, Redshift and PostgreSQL, APIs and Kafka streams.">
+      <rect class="flow-box" x="16" y="46" width="104" height="32" rx="8" /><text class="flow-label" x="68" y="66" text-anchor="middle">FILES</text>
+      <rect class="flow-box" x="16" y="94" width="104" height="32" rx="8" /><text class="flow-label" x="68" y="114" text-anchor="middle">DATABASES</text>
+      <rect class="flow-box" x="16" y="142" width="104" height="32" rx="8" /><text class="flow-label" x="68" y="162" text-anchor="middle">APIS</text>
+      <rect class="flow-box" x="16" y="190" width="104" height="32" rx="8" /><text class="flow-label" x="68" y="210" text-anchor="middle">KAFKA</text>
+    </g>
+
+    <g class="flow-node" tabindex="0" aria-label="Ingest: Python, PySpark and Airflow pipelines with integrity checks and bad-data handling" data-info="Ingest: Python, PySpark and Airflow pipelines, with integrity checks and bad-data handling on the way in.">
+      <rect class="flow-box" x="176" y="106" width="96" height="88" rx="12" />
+      <text class="flow-label" x="224" y="146" text-anchor="middle">INGEST</text>
+      <text class="flow-sub" x="224" y="164" text-anchor="middle">validate · load</text>
+    </g>
+
+    <g class="flow-node" tabindex="0" aria-label="Lakehouse: raw layers with history, lineage and metadata on AWS, GCP and Databricks" data-info="Lakehouse: raw layers with history, lineage and metadata, on AWS, GCP and Databricks.">
+      <rect class="flow-box is-core" x="318" y="88" width="104" height="124" rx="14" />
+      <text class="flow-label" x="370" y="138" text-anchor="middle">LAKEHOUSE</text>
+      <text class="flow-sub" x="370" y="156" text-anchor="middle">raw · history</text>
+      <text class="flow-sub" x="370" y="171" text-anchor="middle">lineage</text>
+    </g>
+
+    <g class="flow-node" tabindex="0" aria-label="Serve: reporting, ML data pipelines and GenAI and agentic AI features" data-info="Serve: reporting, ML data pipelines and GenAI or agentic AI features, built on data that can be trusted.">
+      <rect class="flow-box" x="452" y="94" width="76" height="32" rx="8" /><text class="flow-label" x="490" y="114" text-anchor="middle">REPORTS</text>
+      <rect class="flow-box" x="452" y="134" width="76" height="32" rx="8" /><text class="flow-label" x="490" y="154" text-anchor="middle">ML</text>
+      <rect class="flow-box" x="452" y="174" width="76" height="32" rx="8" /><text class="flow-label" x="490" y="194" text-anchor="middle">AI AGENTS</text>
+    </g>
+
+    <g class="flow-node" tabindex="0" aria-label="Governance: data quality frameworks, fine-grained access control, lineage and code quality checks" data-info="Governance: data quality frameworks, fine-grained access control and lineage, with code quality checked in SonarQube.">
+      <rect class="flow-box" x="176" y="262" width="246" height="40" rx="10" />
+      <text class="flow-label" x="299" y="287" text-anchor="middle">QUALITY · LINEAGE · ACCESS</text>
+    </g>
+  </svg>
+
+  <p class="flow-caption" id="flow-caption" aria-live="polite" data-default={defaultCaption}>{defaultCaption}</p>
+</div>
+
+<script>
+  const caption = document.querySelector<HTMLElement>("#flow-caption");
+  const fallback = caption?.dataset.default ?? "";
+  const show = (text: string) => { if (caption) caption.textContent = text; };
+
+  document.querySelectorAll<SVGGElement>(".flow-node").forEach((node) => {
+    const info = node.dataset.info ?? "";
+    node.addEventListener("pointerenter", () => show(info));
+    node.addEventListener("focus", () => show(info));
+    node.addEventListener("pointerleave", () => show(fallback));
+    node.addEventListener("blur", () => show(fallback));
+  });
+</script>

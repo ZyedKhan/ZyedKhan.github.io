@@ -1,0 +1,140 @@
+---
+import { timeline } from "@content/career";
+
+// Employers and education are "major" points with a card. Saama role changes are small "minor" markers.
+// Major cards alternate above and below the line.
+let majorCount = 0;
+const items = timeline.map((item, index) => {
+  const side = item.major ? (majorCount++ % 2 === 0 ? "up" : "down") : "mid";
+  return { ...item, side, index };
+});
+
+// Where the line changes from grey (education) to gold (work), as a percentage of the track width.
+const MAJOR_WIDTH = 250;
+const MINOR_WIDTH = 132;
+const widthOf = (major: boolean) => (major ? MAJOR_WIDTH : MINOR_WIDTH);
+const totalWidth = timeline.reduce((sum, item) => sum + widthOf(item.major), 0);
+const educationWidth = timeline.filter((item) => item.kind === "education").reduce((sum, item) => sum + widthOf(item.major), 0);
+const split = `${((educationWidth / totalWidth) * 100).toFixed(1)}%`;
+---
+<section class="section-wrap home-timeline-section" aria-labelledby="timeline-title">
+  <div class="section-heading split-heading">
+    <div><p class="eyebrow">2008 — PRESENT</p><h2 id="timeline-title">Education &amp; career</h2></div>
+    <a class="inline-link" href="/career/">Full experience ↗</a>
+  </div>
+
+  <div class="timeline-stage" data-timeline-stage>
+    <button class="timeline-edge timeline-edge-left" type="button" aria-label="Scroll timeline left" data-edge="left"><span>‹</span></button>
+    <div class="timeline-scroller" tabindex="0" role="region" aria-label="Education and career timeline. Scroll sideways to move through the years.">
+      <ol class="timeline-track" style={`--split: ${split}`}>
+        {items.map((item) => (
+          <li class:list={["tl-item", item.major ? "is-major" : "is-minor", item.kind, item.side]} style={`--i: ${item.index}`}>
+            <button class="tl-point" type="button" data-title={item.title} data-subtitle={item.subtitle} data-body={item.body} data-kind={item.kind} data-date={item.date} data-href={item.href}>
+              <span class="tl-date">{item.date}</span>
+              <span class="tl-dot" aria-hidden="true"></span>
+              <span class="tl-card">
+                <strong>{item.title}</strong>
+                <small>{item.subtitle}</small>
+                <span class="tl-hint" aria-hidden="true">Click for details</span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <button class="timeline-edge timeline-edge-right" type="button" aria-label="Scroll timeline right" data-edge="right"><span>›</span></button>
+  </div>
+
+  <p class="timeline-hint">Move the pointer to either end, or use the arrows, to travel through the years. Click any point for details.</p>
+  <p class="timeline-legend"><span class="key key-education"></span> Education <span class="key key-career"></span> Employment <span class="key key-promotion"></span> Role change at Saama</p>
+
+  <dialog class="timeline-dialog" aria-labelledby="timeline-dialog-title">
+    <button class="timeline-dialog-close" type="button" aria-label="Close">×</button>
+    <p class="eyebrow" id="timeline-dialog-kind"></p>
+    <h3 id="timeline-dialog-title"></h3>
+    <p class="timeline-dialog-sub" id="timeline-dialog-sub"></p>
+    <p id="timeline-dialog-body"></p>
+    <a class="inline-link" id="timeline-dialog-link" href="/career/">View details ↗</a>
+  </dialog>
+</section>
+
+<script>
+  const stage = document.querySelector<HTMLElement>("[data-timeline-stage]");
+  const scroller = document.querySelector<HTMLElement>(".timeline-scroller");
+  const dialog = document.querySelector<HTMLDialogElement>(".timeline-dialog");
+
+  if (stage && scroller && dialog) {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // ---- Pop-up with the details of a point ----
+    const kindNames: Record<string, string> = { education: "EDUCATION", career: "EMPLOYMENT", promotion: "ROLE CHANGE" };
+    const setText = (selector: string, text: string) => {
+      const node = document.querySelector(selector);
+      if (node) node.textContent = text;
+    };
+
+    stage.querySelectorAll<HTMLButtonElement>(".tl-point").forEach((point) => {
+      point.addEventListener("click", () => {
+        setText("#timeline-dialog-kind", `${point.dataset.date ?? ""} · ${kindNames[point.dataset.kind ?? ""] ?? ""}`);
+        setText("#timeline-dialog-title", point.dataset.title ?? "");
+        setText("#timeline-dialog-sub", point.dataset.subtitle ?? "");
+        setText("#timeline-dialog-body", point.dataset.body ?? "");
+        const link = document.querySelector<HTMLAnchorElement>("#timeline-dialog-link");
+        if (link) link.href = point.dataset.href ?? "/career/";
+        setSpeed(0);
+        dialog.showModal();
+      });
+    });
+
+    dialog.querySelector(".timeline-dialog-close")?.addEventListener("click", () => dialog.close());
+    // Clicking the dark area around the pop-up closes it. Escape works by default.
+    dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+
+    // ---- Arrow buttons ----
+    stage.querySelectorAll<HTMLButtonElement>(".timeline-edge").forEach((edge) => {
+      const direction = edge.dataset.edge === "left" ? -1 : 1;
+      edge.addEventListener("click", () => {
+        scroller.scrollBy({ left: direction * Math.max(260, scroller.clientWidth * 0.7), behavior: reducedMotion ? "auto" : "smooth" });
+      });
+    });
+
+    // ---- Glide when the pointer is near either end ----
+    let speed = 0;     // pixels per millisecond, negative moves left
+    let frame = 0;
+    let lastTime = 0;
+
+    const step = (time: number) => {
+      const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+      const atStart = speed < 0 && scroller.scrollLeft <= 0;
+      const atEnd = speed > 0 && scroller.scrollLeft >= maxScroll;
+      if (speed === 0 || atStart || atEnd) {
+        frame = 0;
+        lastTime = 0;
+        return;
+      }
+      const elapsed = lastTime ? Math.min(32, time - lastTime) : 16;
+      lastTime = time;
+      scroller.scrollLeft += speed * elapsed;
+      frame = requestAnimationFrame(step);
+    };
+
+    function setSpeed(value: number) {
+      speed = value;
+      if (value !== 0 && !frame) frame = requestAnimationFrame(step);
+    }
+
+    if (!reducedMotion) {
+      stage.addEventListener("pointermove", (event) => {
+        if (event.pointerType === "touch") return;
+        const box = stage.getBoundingClientRect();
+        const zone = Math.min(130, box.width * 0.14);
+        const fromLeft = event.clientX - box.left;
+        const fromRight = box.right - event.clientX;
+        if (fromLeft < zone) setSpeed(-((zone - fromLeft) / zone) * 0.55);
+        else if (fromRight < zone) setSpeed(((zone - fromRight) / zone) * 0.55);
+        else setSpeed(0);
+      });
+      stage.addEventListener("pointerleave", () => setSpeed(0));
+    }
+  }
+</script>

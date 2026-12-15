@@ -1,6 +1,7 @@
 ---
 import SiteLayout from "@layouts/SiteLayout.astro";
-import { careerTimeline } from "@content/career";
+import FlowGraphic from "@components/FlowGraphic.astro";
+import CareerTimeline from "@components/CareerTimeline.astro";
 import { featuredProjects } from "@content/projects";
 ---
 <SiteLayout>
@@ -9,110 +10,40 @@ import { featuredProjects } from "@content/projects";
       <div class="home-hero-copy">
         <h1 id="home-title">Mohammed Zaid Khan</h1>
         <h2>Tech Lead Data Engineer &amp; Data &amp; AI Solution Architect</h2>
-        <p class="home-intro">I design, build and lead enterprise data platforms, distributed systems and cloud solutions across complex, regulated and data-intensive domains.</p>
+        <p class="home-intro">I design, build and lead enterprise data platforms, distributed systems and cloud solutions, mostly in complex, regulated and data-heavy domains.</p>
         <p class="home-experience-note">10 years in technology <span aria-hidden="true">·</span> Python <span aria-hidden="true">·</span> Data Platforms <span aria-hidden="true">·</span> AI</p>
-      </div>
-    </section>
-
-    <section class="section-wrap home-timeline-section" aria-labelledby="timeline-title" data-reveal>
-      <div class="section-heading split-heading"><div><p class="eyebrow">2008 — PRESENT</p><h2 id="timeline-title">Education &amp; career</h2></div><a class="inline-link" href="/career/">Full experience ↗</a></div>
-      <div class="timeline-stage" data-timeline-stage>
-        <button class="timeline-edge timeline-edge-left" type="button" aria-label="Move timeline left" data-edge="left"><span>‹</span></button>
-        <div class="combined-timeline" tabindex="0" aria-label="Education and career timeline. Hover near either edge to move through milestones.">
-          {careerTimeline.map((item) => <button type="button" class:list={["timeline-point", item.kind]} data-title={item.title} data-detail={item.detail} data-kind={item.kind} data-href={item.kind === "education" ? "/about/" : "/career/"}>
-            <span class="timeline-date">{item.date}</span><span class="timeline-dot" aria-hidden="true"></span>
-            <strong>{item.title}</strong><small>{item.detail}</small>
-          </button>)}
+        <div class="home-actions">
+          <a class="button button-primary" href="/career/">View experience</a>
+          <a class="button button-quiet" href="/contact/">Get in touch</a>
         </div>
-        <button class="timeline-edge timeline-edge-right" type="button" aria-label="Move timeline right" data-edge="right"><span>›</span></button>
       </div>
-      <p class="timeline-hint">Hover near either edge to move through the journey <span aria-hidden="true">← →</span></p>
-      <p class="timeline-legend"><span class="education-key"></span> Education <span class="career-key"></span> Employment &amp; promotions</p>
-      <dialog class="timeline-dialog" aria-labelledby="timeline-dialog-title">
-        <button class="timeline-dialog-close" type="button" aria-label="Close">×</button>
-        <p class="eyebrow" id="timeline-dialog-kind"></p><h3 id="timeline-dialog-title"></h3><p id="timeline-dialog-detail"></p><a class="inline-link" id="timeline-dialog-link" href="/career/">View details ↗</a>
-      </dialog>
+      <FlowGraphic />
     </section>
-    <script>
-      const timelineDialog = document.querySelector<HTMLDialogElement>(".timeline-dialog");
-      const closeTimelineDialog = () => timelineDialog?.close();
-      document.querySelectorAll<HTMLButtonElement>(".timeline-point").forEach((point) => {
-        point.addEventListener("click", () => {
-          const title = point.dataset.title ?? "";
-          const detail = point.dataset.detail ?? "";
-          const kind = point.dataset.kind === "education" ? "EDUCATION" : point.dataset.kind === "promotion" ? "SAAMA PROMOTION" : "EMPLOYMENT";
-          const link = point.dataset.href ?? "/career/";
-          const titleNode = document.querySelector("#timeline-dialog-title");
-          const detailNode = document.querySelector("#timeline-dialog-detail");
-          const kindNode = document.querySelector("#timeline-dialog-kind");
-          const linkNode = document.querySelector<HTMLAnchorElement>("#timeline-dialog-link");
-          if (titleNode) titleNode.textContent = title;
-          if (detailNode) detailNode.textContent = detail;
-          if (kindNode) kindNode.textContent = kind;
-          if (linkNode) linkNode.href = link;
-          timelineDialog?.showModal();
-        });
-      });
-      document.querySelector(".timeline-dialog-close")?.addEventListener("click", closeTimelineDialog);
-      timelineDialog?.addEventListener("click", (event) => { if (event.target === timelineDialog) closeTimelineDialog(); });
-      const timeline = document.querySelector<HTMLElement>(".combined-timeline");
-      const stage = document.querySelector<HTMLElement>("[data-timeline-stage]");
-      let glideFrame = 0;
-      let glideDirection = 0;
-      let lastFrame = 0;
-      const setGlide = (direction: number) => {
-        glideDirection = direction;
-        if (direction && !glideFrame) { lastFrame = 0; glideFrame = requestAnimationFrame(glide); }
-        if (!direction && glideFrame) { cancelAnimationFrame(glideFrame); glideFrame = 0; lastFrame = 0; }
-      };
-      const glide = (time: number) => {
-        if (!timeline || !glideDirection) { glideFrame = 0; return; }
-        const atEdge = glideDirection < 0 ? timeline.scrollLeft <= 0 : timeline.scrollLeft + timeline.clientWidth >= timeline.scrollWidth - 1;
-        if (atEdge) { setGlide(0); return; }
-        if (lastFrame) timeline.scrollLeft += glideDirection * Math.min(32, time - lastFrame) * 0.42;
-        lastFrame = time;
-        glideFrame = requestAnimationFrame(glide);
-      };
-      // Track the pointer over the whole timeline stage, not only over the arrow buttons.
-      stage?.addEventListener("pointermove", (event) => {
-        if (event.pointerType === "touch" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        const bounds = stage.getBoundingClientRect();
-        const x = event.clientX - bounds.left;
-        const edgeZone = Math.min(88, bounds.width * 0.12);
-        setGlide(x < edgeZone ? -1 : x > bounds.width - edgeZone ? 1 : 0);
-      });
-      stage?.addEventListener("pointerleave", () => setGlide(0));
-      stage?.querySelectorAll<HTMLButtonElement>(".timeline-edge").forEach((edge) => {
-        const direction = edge.dataset.edge === "left" ? -1 : 1;
-        edge.addEventListener("focus", () => setGlide(direction));
-        edge.addEventListener("blur", () => setGlide(0));
-        edge.addEventListener("click", (event) => {
-          event.preventDefault();
-          setGlide(0);
-          timeline?.scrollBy({ left: direction * Math.max(240, timeline.clientWidth * .72), behavior: "smooth" });
-        });
-      });
-      timeline?.addEventListener("keydown", (event) => {
-        if (event.key === "ArrowRight") timeline.scrollBy({ left: 220, behavior: "smooth" });
-        if (event.key === "ArrowLeft") timeline.scrollBy({ left: -220, behavior: "smooth" });
-      });
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reducedMotion) stage?.querySelectorAll(".timeline-edge").forEach((edge) => edge.addEventListener("pointerenter", () => setGlide(0)));
-    </script>
 
-    <section class="section-wrap home-strengths-section" data-reveal>
-      <div class="strengths-heading"><p class="eyebrow">CORE STRENGTHS</p><h2>Engineering data solutions end-to-end.</h2><a class="inline-link" href="/technology-lab/">Explore skills ↗</a></div>
+    <CareerTimeline />
+
+    <section class="section-wrap home-strengths-section">
+      <div class="strengths-heading"><p class="eyebrow">CORE STRENGTHS</p><h2>Engineering data solutions end to end.</h2><a class="inline-link" href="/technology-lab/">Explore skills ↗</a></div>
       <div class="strengths-grid">
-        <article class="strength-item"><span class="strength-index">01</span><h3>Data Platforms</h3><p>Ingestion, transformation, historisation, metadata and lineage.</p></article>
+        <article class="strength-item"><span class="strength-index">01</span><h3>Data Platforms</h3><p>Ingestion, transformation, history, metadata and lineage.</p></article>
         <article class="strength-item"><span class="strength-index">02</span><h3>Distributed Engineering</h3><p>Python, PySpark, Spark, Kafka and workflow orchestration.</p></article>
         <article class="strength-item"><span class="strength-index">03</span><h3>Solution Architecture</h3><p>Cloud platforms, APIs, security and scalable system design.</p></article>
         <article class="strength-item"><span class="strength-index">04</span><h3>AI Engineering</h3><p>GenAI, agentic workflows and ML-assisted automation.</p></article>
       </div>
     </section>
 
-    <section class="section-wrap home-projects-section" data-reveal>
+    <section class="section-wrap home-projects-section">
       <div class="section-heading split-heading"><div><p class="eyebrow">SELECTED WORK</p><h2>Selected engineering projects</h2></div><a class="inline-link" href="/projects/">All seven projects ↗</a></div>
-      <div class="project-grid">{featuredProjects.slice(0,2).map((project) => <article class="project-card home-project-card"><p class="eyebrow">{project.category}</p><h3>{project.title}</h3><p class="home-project-summary">{project.summary}</p><a class="card-link" href="/projects/">Project details ↗</a></article>)}</div>
+      <div class="project-grid">
+        {featuredProjects.slice(0, 2).map((project) => (
+          <article class="project-card home-project-card">
+            <p class="eyebrow">{project.category}</p>
+            <h3>{project.title}</h3>
+            <p class="home-project-summary">{project.summary}</p>
+            <a class="card-link" href="/projects/">Project details ↗</a>
+          </article>
+        ))}
+      </div>
     </section>
   </main>
 </SiteLayout>
