@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-
 /* ------------------------------------------------------------------
    Colours and base
 ------------------------------------------------------------------- */
@@ -171,7 +169,7 @@ p { margin-top: .5rem; }
 .tl-item.is-minor .tl-card { top: calc(50% + 1.1rem); left: 4px; right: 4px; height: auto; padding: 0; background: transparent; border: 0; border-radius: 0; }
 .tl-item.is-minor .tl-point:hover .tl-card, .tl-item.is-minor .tl-point:focus-visible .tl-card { background: transparent; transform: none; }
 .tl-item.is-minor .tl-card strong { font-size: .72rem; line-height: 1.35; color: var(--muted); font-weight: 600; -webkit-line-clamp: 3; }
-.tl-item.is-minor .tl-card small { margin-top: .15rem; font-size: .66rem; color: #8a9296; -webkit-line-clamp: 2; }
+.tl-item.is-minor .tl-card small { margin-top: .15rem; font-size: .66rem; color: #98a0a4; -webkit-line-clamp: 2; }
 .tl-item.is-minor .tl-point:hover strong, .tl-item.is-minor .tl-point:focus-visible strong { color: var(--gold); }
 .tl-item.is-minor .tl-hint { display: none; }
 .tl-item.is-minor .tl-date { top: calc(50% - 2.1rem); padding: 0; color: var(--gold); background: transparent; font-size: .72rem; font-weight: 600; }
@@ -183,7 +181,7 @@ p { margin-top: .5rem; }
 .timeline-edge-left { left: 0; background: linear-gradient(90deg, rgb(31 36 40 / 98%), transparent); }
 .timeline-edge-right { right: 0; background: linear-gradient(270deg, rgb(31 36 40 / 98%), transparent); }
 
-.timeline-hint { margin: .2rem 0 .6rem; color: #8a9296; font-size: .72rem; letter-spacing: .03em; }
+.timeline-hint { margin: .2rem 0 .6rem; color: #98a0a4; font-size: .72rem; letter-spacing: .03em; }
 .timeline-legend { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin: 0; color: var(--muted); font-size: .72rem; }
 .key { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
 .key-education { background: var(--bg); border: 2px solid #aab4ba; }
@@ -396,3 +394,31 @@ p { margin-top: .5rem; }
   .flow-pulses { display: none; }
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* ------------------------------------------------------------------
+   Page transitions (browsers that support them fade between pages; others just navigate)
+------------------------------------------------------------------- */
+@view-transition { navigation: auto; }
+.site-header { view-transition-name: site-header; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* ------------------------------------------------------------------
+   Home graphic: play button, timeline: play button and time-at-Saama bar
+------------------------------------------------------------------- */
+.flow-controls { margin: .6rem .2rem 0; }
+.flow-play, .play-career { padding: .4rem .9rem; color: var(--gold); font: inherit; font-size: .78rem; background: transparent; border: 1px solid rgb(196 163 95 / 55%); border-radius: 999px; cursor: pointer; transition: background .2s ease; }
+.flow-play:hover, .play-career:hover { background: rgb(196 163 95 / 12%); }
+.flow-node.is-active .flow-box { stroke: var(--gold); fill: #3f4850; filter: drop-shadow(0 0 8px rgb(196 163 95 / 45%)); }
+
+.timeline-tools { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem 1.2rem; margin: .4rem 0 .6rem; }
+.timeline-tools .timeline-hint { margin: 0; }
+.tl-tenure { position: absolute; z-index: 0; top: 50%; height: 7px; margin-top: -3.5px; border-radius: 4px; background: linear-gradient(90deg, #d9bf86, var(--gold)); opacity: .9; }
+.tenure-start .tl-tenure { left: 50%; right: 0; }
+.tenure-mid .tl-tenure { left: 0; right: 0; }
+.tenure-end .tl-tenure { left: 0; width: 50%; }
+.key-tenure { margin-left: .8rem; width: 16px; height: 5px; border-radius: 3px; background: var(--gold); }
+
+.not-found-links { display: flex; flex-wrap: wrap; gap: .75rem; padding-top: 1rem; }

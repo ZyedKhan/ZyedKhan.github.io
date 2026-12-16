@@ -9,6 +9,12 @@ const items = timeline.map((item, index) => {
   return { ...item, side, index };
 });
 
+// The Saama point, the three role changes and the JNJ point get a thicker bar on the line (time at Saama).
+const tenureStart = items.findIndex((item) => item.id === "job-saama");
+const tenureEnd = items.findIndex((item) => item.id === "job-jnj");
+const tenureClass = (index: number) =>
+  index === tenureStart ? "tenure-start" : index === tenureEnd ? "tenure-end" : index > tenureStart && index < tenureEnd ? "tenure-mid" : "";
+
 // Where the line changes from grey (education) to gold (work), as a percentage of the track width.
 const MAJOR_WIDTH = 250;
 const MINOR_WIDTH = 132;
@@ -28,7 +34,8 @@ const split = `${((educationWidth / totalWidth) * 100).toFixed(1)}%`;
     <div class="timeline-scroller" tabindex="0" role="region" aria-label="Education and career timeline. Scroll sideways to move through the years.">
       <ol class="timeline-track" style={`--split: ${split}`}>
         {items.map((item) => (
-          <li class:list={["tl-item", item.major ? "is-major" : "is-minor", item.kind, item.side]} style={`--i: ${item.index}`}>
+          <li class:list={["tl-item", item.major ? "is-major" : "is-minor", item.kind, item.side, tenureClass(item.index)]} style={`--i: ${item.index}`}>
+            {tenureClass(item.index) && <span class="tl-tenure" aria-hidden="true"></span>}
             <button class="tl-point" type="button" data-title={item.title} data-subtitle={item.subtitle} data-body={item.body} data-kind={item.kind} data-date={item.date} data-href={item.href}>
               <span class="tl-date">{item.date}</span>
               <span class="tl-dot" aria-hidden="true"></span>
@@ -45,8 +52,11 @@ const split = `${((educationWidth / totalWidth) * 100).toFixed(1)}%`;
     <button class="timeline-edge timeline-edge-right" type="button" aria-label="Scroll timeline right" data-edge="right"><span>›</span></button>
   </div>
 
-  <p class="timeline-hint">Move the pointer to either end, or use the arrows, to travel through the years. Click any point for details.</p>
-  <p class="timeline-legend"><span class="key key-education"></span> Education <span class="key key-career"></span> Employment <span class="key key-promotion"></span> Role change at Saama</p>
+  <div class="timeline-tools">
+    <button class="play-career" id="play-career" type="button" aria-pressed="false">▶ Play career</button>
+    <p class="timeline-hint">Move the pointer to either end, or use the arrows, to travel through the years. Click any point for details.</p>
+  </div>
+  <p class="timeline-legend"><span class="key key-education"></span> Education <span class="key key-career"></span> Employment <span class="key key-promotion"></span> Role change at Saama <span class="key key-tenure"></span> Time at Saama</p>
 
   <dialog class="timeline-dialog" aria-labelledby="timeline-dialog-title">
     <button class="timeline-dialog-close" type="button" aria-label="Close">×</button>
@@ -66,6 +76,49 @@ const split = `${((educationWidth / totalWidth) * 100).toFixed(1)}%`;
   if (stage && scroller && dialog) {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    // ---- Play career: glides from the first point to the current role ----
+    const playButton = document.querySelector<HTMLButtonElement>("#play-career");
+    let playFrame = 0;
+    let interacted = false;
+
+    const stopPlay = () => {
+      if (playFrame) { cancelAnimationFrame(playFrame); playFrame = 0; }
+      if (playButton) { playButton.textContent = "▶ Play career"; playButton.setAttribute("aria-pressed", "false"); }
+    };
+
+    const playCareer = () => {
+      stopPlay();
+      const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+      const from = scroller.scrollLeft >= maxScroll - 4 ? 0 : scroller.scrollLeft;
+      const duration = Math.max(5000, (maxScroll - from) * 6);
+      const started = performance.now();
+      if (playButton) { playButton.textContent = "■ Stop"; playButton.setAttribute("aria-pressed", "true"); }
+      const tick = (now: number) => {
+        const t = Math.min(1, (now - started) / duration);
+        const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        scroller.scrollLeft = from + (maxScroll - from) * eased;
+        if (t < 1) playFrame = requestAnimationFrame(tick);
+        else stopPlay();
+      };
+      playFrame = requestAnimationFrame(tick);
+    };
+
+    playButton?.addEventListener("click", () => { interacted = true; if (playFrame) stopPlay(); else playCareer(); });
+    // Any move by the visitor takes over from the animation
+    ["pointerdown", "wheel", "keydown", "touchstart"].forEach((type) => {
+      scroller.addEventListener(type, () => { interacted = true; stopPlay(); }, { passive: true });
+    });
+
+    // Once, the first time the timeline is on screen (mouse users only): play through to the current role
+    if (!reducedMotion && window.matchMedia("(hover: hover)").matches && "IntersectionObserver" in window) {
+      const seen = new IntersectionObserver((entries, observer) => {
+        if (!entries[0].isIntersecting) return;
+        observer.disconnect();
+        window.setTimeout(() => { if (!interacted) playCareer(); }, 2200);
+      }, { threshold: 0.4 });
+      seen.observe(stage);
+    }
+
     // ---- Pop-up with the details of a point ----
     const kindNames: Record<string, string> = { education: "EDUCATION", career: "EMPLOYMENT", promotion: "ROLE CHANGE" };
     const setText = (selector: string, text: string) => {
@@ -82,6 +135,7 @@ const split = `${((educationWidth / totalWidth) * 100).toFixed(1)}%`;
         const link = document.querySelector<HTMLAnchorElement>("#timeline-dialog-link");
         if (link) link.href = point.dataset.href ?? "/career/";
         setSpeed(0);
+        stopPlay();
         dialog.showModal();
       });
     });
@@ -125,7 +179,7 @@ const split = `${((educationWidth / totalWidth) * 100).toFixed(1)}%`;
 
     if (!reducedMotion) {
       stage.addEventListener("pointermove", (event) => {
-        if (event.pointerType === "touch") return;
+        if (event.pointerType === "touch" || playFrame) return;
         const box = stage.getBoundingClientRect();
         const zone = Math.min(130, box.width * 0.14);
         const fromLeft = event.clientX - box.left;

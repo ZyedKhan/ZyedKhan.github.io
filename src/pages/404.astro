@@ -1,0 +1,17 @@
+---
+import SiteLayout from "@layouts/SiteLayout.astro";
+import PageIntro from "@components/PageIntro.astro";
+---
+<SiteLayout title="Page not found | Mohammed Zaid Khan" description="This page does not exist.">
+  <main id="main-content">
+    <PageIntro eyebrow="404" title="That page isn't here." intro="The link may be old or mistyped. These pages do exist:" />
+    <section class="section-wrap not-found-links">
+      <a class="button button-primary" href="/">Home</a>
+      <a class="button button-quiet" href="/about/">About</a>
+      <a class="button button-quiet" href="/career/">Experience</a>
+      <a class="button button-quiet" href="/projects/">Projects</a>
+      <a class="button button-quiet" href="/technology-lab/">Skills</a>
+      <a class="button button-quiet" href="/contact/">Contact</a>
+    </section>
+  </main>
+</SiteLayout>

@@ -51,10 +51,10 @@ export const promotions = [
 ] as const;
 
 export const education = [
-  { year: "2008", qualification: "SSC · 10th Grade", institution: "Sungrace High School, Pune", score: "77.07%" },
-  { year: "2010", qualification: "HSC · 12th Grade", institution: "Poona College of Arts, Science & Commerce, Pune", score: "65%" },
-  { year: "2013", qualification: "Bachelor of Computer Science", institution: "Poona College of Arts, Science & Commerce, Pune", score: "64.33" },
-  { year: "2015", qualification: "Master of Computer Applications", institution: "Allana Institute of Management Sciences, Pune", score: "69.65" }
+  { year: "2008", qualification: "SSC · 10th Grade", institution: "Sungrace High School, Pune", score: "77.07 %" },
+  { year: "2010", qualification: "HSC · 12th Grade", institution: "Poona College of Arts, Science & Commerce, Pune", score: "65 %" },
+  { year: "2013", qualification: "Bachelor of Computer Science", institution: "Poona College of Arts, Science & Commerce, Pune", score: "64.33 %" },
+  { year: "2015", qualification: "Master of Computer Applications", institution: "Allana Institute of Management Sciences, Pune", score: "69.65 %" }
 ] as const;
 
 // One item per point on the Home timeline.
